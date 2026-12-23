@@ -68,3 +68,21 @@
 
 - [errors.ValidationError](https://mkennedy.codes/docs/umami-python/reference/errors.ValidationError.html): Base exception raised when an input or argument fails validation
 - [errors.OperationNotAllowedError](https://mkennedy.codes/docs/umami-python/reference/errors.OperationNotAllowedError.html): Raised when the SDK is missing required state for an operation
+
+### User Guide
+
+- [User Guide](https://mkennedy.codes/docs/umami-python/user-guide/index.html)
+- [Getting started](https://mkennedy.codes/docs/umami-python/user-guide/getting-started.html)
+- [Sending events](https://mkennedy.codes/docs/umami-python/user-guide/sending-events.html)
+- [Authentication](https://mkennedy.codes/docs/umami-python/user-guide/authentication.html)
+- [Querying stats](https://mkennedy.codes/docs/umami-python/user-guide/querying-stats.html)
+- [Troubleshooting](https://mkennedy.codes/docs/umami-python/user-guide/troubleshooting.html)
+- [Testing and CI](https://mkennedy.codes/docs/umami-python/user-guide/testing.html)
+- [Configuration](https://mkennedy.codes/docs/umami-python/user-guide/configuration.html)
+- [How it works](https://mkennedy.codes/docs/umami-python/user-guide/how-it-works.html)
+- [FAQ](https://mkennedy.codes/docs/umami-python/user-guide/faq.html)
+
+### Agent Skill and Full Context
+
+- [Agent Skill (SKILL.md)](https://mkennedy.codes/docs/umami-python/skill.md): how to use the package, in one page for AI agents
+- [Full Documentation (llms-full.txt)](https://mkennedy.codes/docs/umami-python/llms-full.txt): the API reference and guide in one file
