@@ -29,12 +29,12 @@
 #### Sending events
 > Send custom events, revenue, and page views. No login required — only a URL base and a website id/hostname.
 
-- [new_event](https://mkennedy.codes/docs/umami-python/reference/new_event.html): Create a new custom event in Umami for the given website_id and hostname
-- [new_event_async](https://mkennedy.codes/docs/umami-python/reference/new_event_async.html): Create a new custom event in Umami for the given website_id and hostname
-- [new_revenue_event](https://mkennedy.codes/docs/umami-python/reference/new_revenue_event.html): Create a new revenue event in Umami. This is a convenience wrapper around
-- [new_revenue_event_async](https://mkennedy.codes/docs/umami-python/reference/new_revenue_event_async.html): Create a new revenue event in Umami. This is a convenience wrapper around
-- [new_page_view](https://mkennedy.codes/docs/umami-python/reference/new_page_view.html): Create a new page view event in Umami for the given website_id and hostname
-- [new_page_view_async](https://mkennedy.codes/docs/umami-python/reference/new_page_view_async.html): Create a new page view event in Umami for the given website_id and hostname
+- [new_event](https://mkennedy.codes/docs/umami-python/reference/new_event.html): Create a new custom event in Umami for the given website_id and hostname (both fall back to the defaults set via set_website_id() and set_hostname() when omitted). The event appears in the traffic for the given url and in the events section of your Umami website page. Login is not required; you only need set_url_base() (self-hosted) or set_cloud_api_key() (Cloud), plus a website_id and hostname
+- [new_event_async](https://mkennedy.codes/docs/umami-python/reference/new_event_async.html): Create a new custom event in Umami for the given website_id and hostname (both fall back to the defaults set via set_website_id() and set_hostname() when omitted). The event appears in the traffic for the given url and in the events section of your Umami website page. Login is not required; you only need set_url_base() (self-hosted) or set_cloud_api_key() (Cloud), plus a website_id and hostname
+- [new_revenue_event](https://mkennedy.codes/docs/umami-python/reference/new_revenue_event.html): Create a new revenue event in Umami. This is a convenience wrapper around new_event() that automatically includes the revenue and currency properties required by Umami's revenue tracking
+- [new_revenue_event_async](https://mkennedy.codes/docs/umami-python/reference/new_revenue_event_async.html): Create a new revenue event in Umami. This is a convenience wrapper around new_event_async() that automatically includes the revenue and currency properties required by Umami's revenue tracking
+- [new_page_view](https://mkennedy.codes/docs/umami-python/reference/new_page_view.html): Create a new page view event in Umami for the given website_id and hostname (both fall back to the defaults set via set_website_id() and set_hostname() when omitted). This is equivalent to what happens when a visitor views a page and the JS library records it
+- [new_page_view_async](https://mkennedy.codes/docs/umami-python/reference/new_page_view_async.html): Create a new page view event in Umami for the given website_id and hostname (both fall back to the defaults set via set_website_id() and set_hostname() when omitted). This is equivalent to what happens when a visitor views a page and the JS library records it
 
 #### Querying stats
 > Read analytics back out. Requires login (or a Cloud API key).
@@ -55,16 +55,16 @@
 #### Response models
 > Pydantic models returned by the query functions.
 
-- [models.WebsitesResponse](https://mkennedy.codes/docs/umami-python/reference/models.WebsitesResponse.html)
-- [models.Website](https://mkennedy.codes/docs/umami-python/reference/models.Website.html)
-- [models.WebsiteStats](https://mkennedy.codes/docs/umami-python/reference/models.WebsiteStats.html)
-- [models.WebsiteStatsCmp](https://mkennedy.codes/docs/umami-python/reference/models.WebsiteStatsCmp.html)
-- [models.LoginResponse](https://mkennedy.codes/docs/umami-python/reference/models.LoginResponse.html)
-- [models.User](https://mkennedy.codes/docs/umami-python/reference/models.User.html)
-- [models.WebsiteUser](https://mkennedy.codes/docs/umami-python/reference/models.WebsiteUser.html)
+- [models.WebsitesResponse](https://mkennedy.codes/docs/umami-python/reference/models.WebsitesResponse.html): The paged envelope returned by the Umami /api/websites endpoint
+- [models.Website](https://mkennedy.codes/docs/umami-python/reference/models.Website.html): A website registered in your Umami instance
+- [models.WebsiteStats](https://mkennedy.codes/docs/umami-python/reference/models.WebsiteStats.html): Aggregate traffic statistics for a website over a time range
+- [models.WebsiteStatsCmp](https://mkennedy.codes/docs/umami-python/reference/models.WebsiteStatsCmp.html): Prior-period comparison totals for a website's statistics
+- [models.LoginResponse](https://mkennedy.codes/docs/umami-python/reference/models.LoginResponse.html): The result of authenticating against a self-hosted Umami instance
+- [models.User](https://mkennedy.codes/docs/umami-python/reference/models.User.html): An authenticated Umami user account
+- [models.WebsiteUser](https://mkennedy.codes/docs/umami-python/reference/models.WebsiteUser.html): A minimal reference to the user who owns or created a website
 
 #### Errors
 > Exception hierarchy. `ValidationError` is the base; `OperationNotAllowedError` is raised when required state (url_base, login) is missing.
 
-- [errors.ValidationError](https://mkennedy.codes/docs/umami-python/reference/errors.ValidationError.html)
-- [errors.OperationNotAllowedError](https://mkennedy.codes/docs/umami-python/reference/errors.OperationNotAllowedError.html)
+- [errors.ValidationError](https://mkennedy.codes/docs/umami-python/reference/errors.ValidationError.html): Base exception raised when an input or argument fails validation
+- [errors.OperationNotAllowedError](https://mkennedy.codes/docs/umami-python/reference/errors.OperationNotAllowedError.html): Raised when the SDK is missing required state for an operation

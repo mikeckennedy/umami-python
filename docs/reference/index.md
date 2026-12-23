@@ -1,14 +1,10 @@
 # API Reference
 
-
 The public umami-analytics surface: configuration, authentication, sending events, and querying stats. Every network operation has a synchronous function and an identically-signed `_async` twin.
-
 
 ## Configuration
 
-
-One-time setup. `set_url_base()` is required before any operation; Cloud users call `set_cloud_api_key()` instead.
-
+One-time setup. [set_url_base()](../reference/set_url_base.md#umami.set_url_base) is required before any operation; Cloud users call [set_cloud_api_key()](../reference/set_cloud_api_key.md#umami.set_cloud_api_key) instead.
 
 [set_url_base()](set_url_base.md#umami.set_url_base)  
 Set the base URL of your self-hosted Umami instance.
@@ -31,12 +27,9 @@ Enable event and page view tracking.
 [disable()](disable.md#umami.disable)  
 Disable event and page view tracking.
 
-
 ## Authentication
 
-
-Required for the query endpoints and `verify_token`. Not needed to send events.
-
+Required for the query endpoints and [verify_token](../reference/verify_token.md#umami.verify_token). Not needed to send events.
 
 [login()](login.md#umami.login)  
 Log into a self-hosted Umami instance and retrieve a temporary auth token.
@@ -53,37 +46,31 @@ Verify that the currently stored credential is still valid.
 [verify_token_async()](verify_token_async.md#umami.verify_token_async)  
 Verify that the currently stored credential is still valid.
 
-
 ## Sending events
-
 
 Send custom events, revenue, and page views. No login required -- only a URL base and a website id/hostname.
 
-
 [new_event()](new_event.md#umami.new_event)  
-Create a new custom event in Umami for the given website_id and hostname
+Create a new custom event in Umami for the given website_id and hostname (both fall back to the defaults set via set_website_id() and set_hostname() when omitted). The event appears in the traffic for the given url and in the events section of your Umami website page. Login is not required; you only need set_url_base() (self-hosted) or set_cloud_api_key() (Cloud), plus a website_id and hostname.
 
 [new_event_async()](new_event_async.md#umami.new_event_async)  
-Create a new custom event in Umami for the given website_id and hostname
+Create a new custom event in Umami for the given website_id and hostname (both fall back to the defaults set via set_website_id() and set_hostname() when omitted). The event appears in the traffic for the given url and in the events section of your Umami website page. Login is not required; you only need set_url_base() (self-hosted) or set_cloud_api_key() (Cloud), plus a website_id and hostname.
 
 [new_revenue_event()](new_revenue_event.md#umami.new_revenue_event)  
-Create a new revenue event in Umami. This is a convenience wrapper around
+Create a new revenue event in Umami. This is a convenience wrapper around new_event() that automatically includes the revenue and currency properties required by Umami's revenue tracking.
 
 [new_revenue_event_async()](new_revenue_event_async.md#umami.new_revenue_event_async)  
-Create a new revenue event in Umami. This is a convenience wrapper around
+Create a new revenue event in Umami. This is a convenience wrapper around new_event_async() that automatically includes the revenue and currency properties required by Umami's revenue tracking.
 
 [new_page_view()](new_page_view.md#umami.new_page_view)  
-Create a new page view event in Umami for the given website_id and hostname
+Create a new page view event in Umami for the given website_id and hostname (both fall back to the defaults set via set_website_id() and set_hostname() when omitted). This is equivalent to what happens when a visitor views a page and the JS library records it.
 
 [new_page_view_async()](new_page_view_async.md#umami.new_page_view_async)  
-Create a new page view event in Umami for the given website_id and hostname
-
+Create a new page view event in Umami for the given website_id and hostname (both fall back to the defaults set via set_website_id() and set_hostname() when omitted). This is equivalent to what happens when a visitor views a page and the JS library records it.
 
 ## Querying stats
 
-
 Read analytics back out. Requires login (or a Cloud API key).
-
 
 [websites()](websites.md#umami.websites)  
 All the websites that are registered in your Umami instance.
@@ -103,12 +90,9 @@ Retrieves the number of currently-active visitors for a specific website.
 [active_users_async()](active_users_async.md#umami.active_users_async)  
 Retrieves the number of currently-active visitors for a specific website.
 
-
 ## Health
 
-
 Check Umami server connectivity.
-
 
 [heartbeat()](heartbeat.md#umami.heartbeat)  
 Check whether the configured Umami server is reachable and healthy.
@@ -116,12 +100,9 @@ Check whether the configured Umami server is reachable and healthy.
 [heartbeat_async()](heartbeat_async.md#umami.heartbeat_async)  
 Check whether the configured Umami server is reachable and healthy.
 
-
 ## Response models
 
-
 Pydantic models returned by the query functions.
-
 
 [models.WebsitesResponse](models.WebsitesResponse.md#umami.models.WebsitesResponse)  
 The paged envelope returned by the Umami /api/websites endpoint.
@@ -144,12 +125,9 @@ An authenticated Umami user account.
 [models.WebsiteUser](models.WebsiteUser.md#umami.models.WebsiteUser)  
 A minimal reference to the user who owns or created a website.
 
-
 ## Errors
 
-
-Exception hierarchy. `ValidationError` is the base; `OperationNotAllowedError` is raised when required state (url_base, login) is missing.
-
+Exception hierarchy. [ValidationError](../reference/errors.ValidationError.md#umami.errors.ValidationError) is the base; [OperationNotAllowedError](../reference/errors.OperationNotAllowedError.md#umami.errors.OperationNotAllowedError) is raised when required state (url_base, login) is missing.
 
 [errors.ValidationError](errors.ValidationError.md#umami.errors.ValidationError)  
 Base exception raised when an input or argument fails validation.

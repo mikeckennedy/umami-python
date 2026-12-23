@@ -1,10 +1,10 @@
-## login()
-
+# login()
 
 Log into a self-hosted Umami instance and retrieve a temporary auth token.
 
-
 Usage
+
+[Source](https://github.com/mikeckennedy/umami-python/blob/main/umami/umami/impl/__init__.py#L366-L424)
 
 ``` python
 login(
@@ -13,14 +13,11 @@ login(
 )
 ```
 
-
 On success, the returned token is stored internally and used to authenticate subsequent data calls (websites(), website_stats(), active_users(), verify_token()). Tokens expire, so you may need to log in again; check validity with verify_token().
 
 Requires set_url_base() to have been called first. This is the self-hosted/token authentication path and is not used in Cloud mode; in Cloud mode call set_cloud_api_key() instead.
 
-
 ## Parameters
-
 
 `username: str`  
 Your Umami username.
@@ -28,9 +25,7 @@ Your Umami username.
 `password: str`  
 Your Umami password.
 
-
 ## Returns
-
 
 `models.LoginResponse`  
 A models.LoginResponse containing the auth token and the logged-in
@@ -39,9 +34,7 @@ user's details. You do not need to store this yourself; the token is
 
 retained internally.
 
-
 ## Raises
-
 
 `OperationNotAllowedError`  
 If Cloud mode is active (set_cloud_api_key() was called), or if set_url_base() has not been called.
@@ -51,7 +44,6 @@ If username or password is empty or whitespace-only.
 
 `httpx.HTTPStatusError`  
 If the server returns a non-2xx response, e.g. on invalid credentials.
-
 
 ## Example
 

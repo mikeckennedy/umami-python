@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Build the docs and mirror the static site into the committed `docs/` folder.
 
-`great-docs build` writes to `umami/great-docs/_site/`, which is ephemeral and gitignored
-(Great Docs regenerates that directory on every build). This wrapper runs the build and then
+The docs sources (great-docs.yml, user_guide/, skills/) live in `umami/docs-source/`. The build
+writes to `umami/docs-source/_site/`, which is ephemeral and gitignored (Great Docs regenerates
+that directory on every build). This wrapper runs the build and then
 mirrors `_site/` into the repo-root **`docs/`** directory, which IS committed to git. Publishing
 is then just: commit `docs/`, push, and `git pull` on the server (nginx serves `docs/` statically).
 
-Run via the VSCode "Build Docs" task/launch, or directly:  python umami/scripts/build_docs.py
+Run it with a GitHub token. Without one the anonymous API rate limit can silently cost the site
+its changelog page or version badge:
+
+    GH_TOKEN=$(gh auth token) python3 umami/scripts/build_docs.py
 """
 
 from __future__ import annotations
@@ -18,8 +22,9 @@ from pathlib import Path
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
 UMAMI_DIR = _SCRIPT_DIR.parent  # umami/  (Great Docs project root, holds pyproject.toml)
+DOCS_SOURCE = UMAMI_DIR / 'docs-source'  # great-docs.yml, user_guide/, skills/
 REPO_ROOT = UMAMI_DIR.parent  # repo root
-SITE = UMAMI_DIR / 'great-docs' / '_site'  # build output (ephemeral, gitignored)
+SITE = DOCS_SOURCE / '_site'  # build output (ephemeral, gitignored)
 DEST = REPO_ROOT / 'docs'  # committed, served statically by the web server
 
 # Files the site must contain for AI agents. Great Docs reports success even when
@@ -37,9 +42,10 @@ REQUIRED_OUTPUTS = [
     'sitemap.xml',
     'robots.txt',
     'search.json',
+    'changelog.html',  # missing when the GitHub API rate limit is hit; see the docstring
 ]
-USER_GUIDE_DIR = UMAMI_DIR / 'user_guide'
-SKILL_FILE = UMAMI_DIR / 'skills' / 'umami-analytics' / 'SKILL.md'
+USER_GUIDE_DIR = DOCS_SOURCE / 'user_guide'
+SKILL_FILE = DOCS_SOURCE / 'skills' / 'umami-analytics' / 'SKILL.md'
 
 
 def _guide_titles() -> list[str]:
@@ -79,9 +85,21 @@ def verify_site(site: Path) -> list[str]:
 
 
 def main() -> int:
-    # Use the great-docs from the same venv as this interpreter.
-    great_docs = Path(sys.executable).with_name('great-docs')
-    cmd = [str(great_docs) if great_docs.exists() else 'great-docs', 'build']
+    # Always the latest Great Docs, never a copy from the project venv. --with-editable installs the
+    # package beside it so it can be imported; without that llms-full.txt is silently skipped.
+    cmd = [
+        'uvx',
+        '--python',
+        '3.14',
+        '--from',
+        'great-docs@latest',
+        '--with-editable',
+        str(UMAMI_DIR),
+        'great-docs',
+        'build',
+        '--config',
+        'docs-source/great-docs.yml',
+    ]
     print(f'$ {" ".join(cmd)}  (cwd={UMAMI_DIR})')
     result = subprocess.run(cmd, cwd=UMAMI_DIR)
     if result.returncode != 0:

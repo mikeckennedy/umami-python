@@ -1,10 +1,10 @@
-## new_page_view()
+# new_page_view()
 
-
-Create a new page view event in Umami for the given website_id and hostname
-
+Create a new page view event in Umami for the given website_id and hostname (both fall back to the defaults set via set_website_id() and set_hostname() when omitted). This is equivalent to what happens when a visitor views a page and the JS library records it.
 
 Usage
+
+[Source](https://github.com/mikeckennedy/umami-python/blob/main/umami/umami/impl/__init__.py#L1134-L1236)
 
 ``` python
 new_page_view(
@@ -17,18 +17,13 @@ new_page_view(
     screen="1920x1080",
     ua=event_user_agent,
     ip_address=None,
-    distinct_id=None
+    distinct_id=None,
 )
 ```
 
-
-(both fall back to the defaults set via set_website_id() and set_hostname() when omitted). This is equivalent to what happens when a visitor views a page and the JS library records it.
-
 Requires set_url_base() (or set_cloud_api_key() for Cloud mode) and a website_id and hostname, either set globally via set_website_id()/set_hostname() or passed here. Login is not required to send page views. If tracking has been turned off with disable(), the input is validated but no HTTP request is made and an empty dict is returned.
 
-
 ## Parameters
-
 
 `page_title: str`  
 The title of the page view to record (required).
@@ -42,13 +37,13 @@ Optional hostname identifying the client (e.g. 'example.com'); overrides the se
 `website_id: Optional[str] = None`  
 Optional Umami website ID; overrides the set_website_id() value.
 
-`referrer: str = ``""`  
+`referrer: str = ""`  
 Optional referrer of the client, if any (the location that led them to this page). Defaults to ''.
 
-`language: str = ``"en-US"`  
+`language: str = "en-US"`  
 Optional language of the event/client. Defaults to 'en-US'.
 
-`screen: str = ``"1920x1080"`  
+`screen: str = "1920x1080"`  
 Optional screen resolution of the client. Defaults to '1920x1080'.
 
 `ua: str = event_user_agent`  
@@ -60,18 +55,14 @@ Optional true IP address of the user, useful when sending page views from server
 `distinct_id: Optional[Union[str, int]] = None`  
 Optional Umami distinct ID for the user, as a string or integer, sent to the API as the payload field 'id'. Blank or whitespace-only values are ignored (no id is sent).
 
-
 ## Returns
-
 
 `dict`  
 The JSON response from the Umami API as a dict, or an empty dict if
 
 tracking is disabled.
 
-
 ## Raises
-
 
 `OperationNotAllowedError`  
 If neither set_url_base() nor set_cloud_api_key() has been called.
@@ -81,7 +72,6 @@ If hostname or website_id is not set (here or via set_hostname()/set_website_id(
 
 `httpx.HTTPStatusError`  
 If Umami returns a non-2xx response (only when tracking is enabled).
-
 
 ## Example
 

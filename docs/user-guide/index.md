@@ -8,8 +8,7 @@ What it does: send custom events, page views, and revenue to a self-hosted Umami
 
 What it leaves out, on purpose: the rest of the [Umami API](https://umami.is/docs/api). Umami's API is large because its own dashboard is built on it. This package wraps the parts a backend needs and stops. Reports, sessions, event data, and everything else are one HTTP call away with the token the package already holds, and [How it works](how-it-works.md) shows that call.
 
-
-# Where to go next
+## Where to go next
 
 - [Getting started](getting-started.md): install, point the package at your instance, send one event, and watch it land in the dashboard. A short read and about ten lines of code.
 - [Sending events](sending-events.md): custom events, page views, revenue, custom data, and `distinct_id` for tying events to a known user.

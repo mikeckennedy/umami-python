@@ -51,12 +51,7 @@ dev = [
     "pytest",
     "pytest-asyncio",
     "ruff",
-    # Documentation site generator (Great Docs). Needs Python >= 3.11; the
-    # package itself supports 3.10+, so guard it so `[dev]` still installs on 3.10.
-    "great-docs>=0.17.0; python_version >= '3.11'",
-    # Griffe extension that surfaces pydantic model fields (Field descriptions,
-    # constraints) in the generated API reference. Same Python floor as great-docs.
-    "griffe-pydantic; python_version >= '3.11'",
+    # Great Docs isn't here: scripts/build_docs.py runs its latest release with uvx.
 ]
 
 
@@ -79,11 +74,9 @@ exclude = [
     "setup.py",
     "settings.json",
     "/tox.ini",
-    "/umami/great-docs",
-    "/user_guide",
-    "/skills",
+    "/great-docs",
+    "/docs-source",
     "/scripts",
-    "/great-docs.yml",
     "/.claude"
 ]
 
@@ -96,7 +89,7 @@ exclude = [
     "setup.py",
     "settings.json",
     "/tox.ini",
-    "/umami/great-docs"
+    "/docs-source"
 ]
 
 [tool.pytest.ini_options]

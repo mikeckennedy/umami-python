@@ -34,13 +34,6 @@ source:
   branch: main
   placement: usage
 
-# This package lives in a two-tier layout: the git repo root is one level above the
-# pyproject dir (the importable package is at umami/umami/). Great Docs builds source
-# links relative to the pyproject dir, dropping the leading `umami/` segment, so they
-# 404. This pre-render hook reinserts it. See scripts/fix_source_links.py.
-pre_render:
-  - scripts/fix_source_links.py
-
 # "View on PyPI" -> https://pypi.org/project/umami-analytics/
 pypi: true
 
@@ -82,6 +75,10 @@ skill:
 # User guide pages live in user_guide/ (auto-discovered; numeric prefixes set the order,
 # a root index.qmd is the "User Guide" landing page). They are also appended in full to
 # llms-full.txt, which is the file agents should read.
+
+# Keep each class's members on its own page. Since 0.18.0 Great Docs otherwise gives every member
+# its own page once a class has more than five, here one page per model field.
+members_on_same_page: true
 
 # API reference — grouped by task, with each sync function and its `_async` twin together.
 reference:

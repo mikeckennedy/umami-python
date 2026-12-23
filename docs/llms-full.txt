@@ -12,72 +12,106 @@ set_url_base(url: str) -> None
 
 Set the base URL of your self-hosted Umami instance.
 
+::: {.doc-text}
+
 Required before any self-hosted operation (login, sending events, or
 querying stats). Provide the root URL of your instance without the trailing
 '/api', for example 'https://analytics.example.com'. A trailing slash is
 stripped automatically. Use this together with login() for
 self-hosted/token mode; do not combine it with set_cloud_api_key(), which
 selects Umami Cloud mode instead.
+:::
 
-Args:
-    url: The base URL of your instance, without '/api'. Must start with
-        'http://' or 'https://'.
+## Parameters {.doc-parameters}
 
-Raises:
-    ValidationError: If url is empty or whitespace-only, or if it does not
-        start with 'http://' or 'https://'.
+::: {.doc-definition-items}
+<code>[url]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
 
-Example:
-    ```python
-    import umami
+:   The base URL of your instance, without '/api'. Must start with
+    'http://' or 'https://'.
+:::
 
-    umami.set_url_base('https://analytics.example.com')
-    ```
+## Raises {.doc-raises}
+
+::: {.doc-definition-items}
+<code> [ValidationError]{.doc-parameter-annotation}</code>
+
+:   If url is empty or whitespace-only, or if it does not
+    start with 'http://' or 'https://'.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+umami.set_url_base('https://analytics.example.com')
+```
 
 set_website_id(website_id: str) -> None
 
 Set the default website ID used for subsequent calls.
 
+::: {.doc-text}
+
 An Umami instance can have many registered websites. Call this once to
 choose which website later calls (new_event(), new_page_view(),
 website_stats(), active_users()) target by default. Individual calls can
 override it via their website_id parameter.
+:::
 
-Args:
-    website_id: The website ID from Umami for your registered site
-        (e.g. '978435e2-7ba1-4337-9860-ec31ece2db60').
+## Parameters {.doc-parameters}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code>[website_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
 
-    umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
-    umami.new_event(event_name='signup', url='/account/new')  # uses that id
-    ```
+:   The website ID from Umami for your registered site
+    (e.g. '978435e2-7ba1-4337-9860-ec31ece2db60').
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
+umami.new_event(event_name='signup', url='/account/new')  # uses that id
+```
 
 set_hostname(hostname: str) -> None
 
 Set the default hostname used when sending events and page views.
 
+::: {.doc-text}
+
 Used as the hostname for new_event(), new_revenue_event(), and
 new_page_view() when one is not passed explicitly. Individual calls can
 override it via their hostname parameter.
+:::
 
-Args:
-    hostname: The hostname to use when one is not specified
-        (e.g. 'talkpython.fm').
+## Parameters {.doc-parameters}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code>[hostname]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
 
-    umami.set_hostname('example.com')
-    umami.new_page_view(page_title='Home', url='/')  # hostname='example.com'
-    ```
+:   The hostname to use when one is not specified
+    (e.g. 'talkpython.fm').
+:::
 
-set_cloud_api_key(key: str, region: str | None = None) -> None
+## Example {.doc-example}
+
+```python
+import umami
+
+umami.set_hostname('example.com')
+umami.new_page_view(page_title='Home', url='/')  # hostname='example.com'
+```
+
+set_cloud_api_key(key: str, region: Optional[str] = None) -> None
 
 Authenticate against Umami Cloud with an API key instead of login().
+
+::: {.doc-text}
 
 Enables "Cloud mode": data and management calls are routed to
 https://api.umami.is/v1 and authenticated with the 'x-umami-api-key'
@@ -85,47 +119,68 @@ header, and events are sent to https://cloud.umami.is/api/send. You do not
 need to call set_url_base() or login() in this mode; Cloud mode and
 self-hosted/token mode are mutually exclusive. Call clear_cloud_api_key()
 to exit Cloud mode and return to self-hosted/token behavior.
+:::
 
-Args:
-    key: Your Umami Cloud API key.
-    region: Optional 'us' or 'eu' to pin the data region. Defaults to the
-        region of the account that owns the key.
+## Parameters {.doc-parameters}
 
-Raises:
-    ValidationError: If key is empty or whitespace-only, or if region is
-        provided but is not 'us' or 'eu'.
+::: {.doc-definition-items}
+<code>[key]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
 
-Example:
-    ```python
-    import umami
+:   Your Umami Cloud API key.
 
-    umami.set_cloud_api_key('your-cloud-api-key', region='us')
-    umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
-    ```
+<code>[region]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional 'us' or 'eu' to pin the data region. Defaults to the
+    region of the account that owns the key.
+:::
+
+## Raises {.doc-raises}
+
+::: {.doc-definition-items}
+<code> [ValidationError]{.doc-parameter-annotation}</code>
+
+:   If key is empty or whitespace-only, or if region is
+    provided but is not 'us' or 'eu'.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+umami.set_cloud_api_key('your-cloud-api-key', region='us')
+umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
+```
 
 clear_cloud_api_key() -> None
 
 Exit Cloud mode and return to self-hosted/token behavior.
 
+::: {.doc-text}
+
 Clears the API key and region set by set_cloud_api_key(). After calling
 this, self-hosted operations again require set_url_base() and login().
 A token from an earlier login() is kept, so if you logged in before
 switching to Cloud mode you do not need to log in again.
+:::
 
-Example:
-    ```python
-    import umami
+## Example {.doc-example}
 
-    umami.set_cloud_api_key('your-cloud-api-key')
-    # ... later, go back to a self-hosted instance:
-    umami.clear_cloud_api_key()
-    umami.set_url_base('https://umami.example.com')
-    umami.login('admin', 'super-secret')
-    ```
+```python
+import umami
+
+umami.set_cloud_api_key('your-cloud-api-key')
+# ... later, go back to a self-hosted instance:
+umami.clear_cloud_api_key()
+umami.set_url_base('https://umami.example.com')
+umami.login('admin', 'super-secret')
+```
 
 enable() -> None
 
 Enable event and page view tracking.
+
+::: {.doc-text}
 
 When enabled, the send functions new_event(), new_revenue_event(), and
 new_page_view() send data to Umami normally. This is the default state.
@@ -134,18 +189,22 @@ Only the send functions are affected; query and authentication functions
 (such as login(), websites(), website_stats(), active_users(),
 verify_token(), and heartbeat()) always run regardless of this setting.
 Call disable() to turn tracking off.
+:::
 
-Example:
-    ```python
-    import umami
+## Example {.doc-example}
 
-    umami.disable()  # e.g. while running tests
-    umami.enable()   # back to sending events
-    ```
+```python
+import umami
+
+umami.disable()  # e.g. while running tests
+umami.enable()   # back to sending events
+```
 
 disable() -> None
 
 Disable event and page view tracking.
+
+::: {.doc-text}
 
 When disabled, the send functions new_event(), new_revenue_event(), and
 new_page_view() still validate their arguments but then return without
@@ -156,17 +215,19 @@ Only the send functions are affected; query and authentication functions
 (such as login(), websites(), website_stats(), active_users(),
 verify_token(), and heartbeat()) always run regardless of this setting.
 Call enable() to turn tracking back on (the default).
+:::
 
-Example:
-    ```python
-    import umami
+## Example {.doc-example}
 
-    umami.set_url_base('https://umami.example.com')
-    umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
-    umami.set_hostname('example.com')
-    umami.disable()
-    umami.new_event(event_name='signup')  # validated, returns {}, no HTTP request
-    ```
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
+umami.set_hostname('example.com')
+umami.disable()
+umami.new_event(event_name='signup')  # validated, returns {}, no HTTP request
+```
 
 
 ## Authentication
@@ -174,9 +235,11 @@ Example:
 Required for the query endpoints and `verify_token`. Not needed to send events.
 
 
-login(username: str, password: str) -> umami.models.LoginResponse
+login(username: str, password: str) -> models.LoginResponse
 
 Log into a self-hosted Umami instance and retrieve a temporary auth token.
+
+::: {.doc-text}
 
 On success, the returned token is stored internally and used to
 authenticate subsequent data calls (websites(), website_stats(),
@@ -186,34 +249,64 @@ again; check validity with verify_token().
 Requires set_url_base() to have been called first. This is the
 self-hosted/token authentication path and is not used in Cloud mode; in
 Cloud mode call set_cloud_api_key() instead.
+:::
 
-Args:
-    username: Your Umami username.
-    password: Your Umami password.
+## Parameters {.doc-parameters}
 
-Returns:
-    A models.LoginResponse containing the auth token and the logged-in
+::: {.doc-definition-items}
+<code>[username]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   Your Umami username.
+
+<code>[password]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   Your Umami password.
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [models.LoginResponse]{.doc-parameter-annotation}</code>
+
+:   A models.LoginResponse containing the auth token and the logged-in
+
     user's details. You do not need to store this yourself; the token is
+
     retained internally.
+:::
 
-Raises:
-    OperationNotAllowedError: If Cloud mode is active (set_cloud_api_key()
-        was called), or if set_url_base() has not been called.
-    ValidationError: If username or password is empty or whitespace-only.
-    httpx.HTTPStatusError: If the server returns a non-2xx response, e.g.
-        on invalid credentials.
+## Raises {.doc-raises}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code> [OperationNotAllowedError]{.doc-parameter-annotation}</code>
 
-    umami.set_url_base('https://umami.example.com')
-    login = umami.login('admin', 'super-secret')
-    ```
+:   If Cloud mode is active (set_cloud_api_key()
+    was called), or if set_url_base() has not been called.
 
-login_async(username: str, password: str) -> umami.models.LoginResponse
+<code> [ValidationError]{.doc-parameter-annotation}</code>
+
+:   If username or password is empty or whitespace-only.
+
+<code> [httpx.HTTPStatusError]{.doc-parameter-annotation}</code>
+
+:   If the server returns a non-2xx response, e.g.
+    on invalid credentials.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+login = umami.login('admin', 'super-secret')
+```
+
+login_async(username: str, password: str) -> models.LoginResponse
 
 Log into a self-hosted Umami instance and retrieve a temporary auth token.
+
+::: {.doc-text}
 
 On success, the returned token is stored internally and used to
 authenticate subsequent data calls (websites_async(),
@@ -224,55 +317,94 @@ verify_token_async().
 Requires set_url_base() to have been called first. This is the
 self-hosted/token authentication path and is not used in Cloud mode; in
 Cloud mode call set_cloud_api_key() instead.
+:::
 
-Args:
-    username: Your Umami username.
-    password: Your Umami password.
+## Parameters {.doc-parameters}
 
-Returns:
-    A models.LoginResponse containing the auth token and the logged-in
+::: {.doc-definition-items}
+<code>[username]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   Your Umami username.
+
+<code>[password]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   Your Umami password.
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [models.LoginResponse]{.doc-parameter-annotation}</code>
+
+:   A models.LoginResponse containing the auth token and the logged-in
+
     user's details. You do not need to store this yourself; the token is
+
     retained internally.
+:::
 
-Raises:
-    OperationNotAllowedError: If Cloud mode is active (set_cloud_api_key()
-        was called), or if set_url_base() has not been called.
-    ValidationError: If username or password is empty or whitespace-only.
-    httpx.HTTPStatusError: If the server returns a non-2xx response, e.g.
-        on invalid credentials.
+## Raises {.doc-raises}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code> [OperationNotAllowedError]{.doc-parameter-annotation}</code>
 
-    umami.set_url_base('https://umami.example.com')
-    login = await umami.login_async('admin', 'super-secret')
-    ```
+:   If Cloud mode is active (set_cloud_api_key()
+    was called), or if set_url_base() has not been called.
+
+<code> [ValidationError]{.doc-parameter-annotation}</code>
+
+:   If username or password is empty or whitespace-only.
+
+<code> [httpx.HTTPStatusError]{.doc-parameter-annotation}</code>
+
+:   If the server returns a non-2xx response, e.g.
+    on invalid credentials.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+login = await umami.login_async('admin', 'super-secret')
+```
 
 is_logged_in() -> bool
 
 Whether a credential is currently set locally.
 
-Returns:
-    True if a self-hosted login token (set by login()) or an Umami Cloud
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [bool]{.doc-parameter-annotation}</code>
+
+:   True if a self-hosted login token (set by login()) or an Umami Cloud
+
     API key (set by set_cloud_api_key()) is present, False otherwise. This
+
     only reflects that a credential exists in this process, not that it is
+
     still valid on the server — use verify_token() to confirm validity.
+:::
 
-Example:
-    ```python
-    import umami
+## Example {.doc-example}
 
-    umami.set_url_base('https://umami.example.com')
-    umami.is_logged_in()  # False
-    umami.login('admin', 'super-secret')
-    umami.is_logged_in()  # True
-    ```
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+umami.is_logged_in()  # False
+umami.login('admin', 'super-secret')
+umami.is_logged_in()  # True
+```
 
 verify_token(check_server: bool = True) -> bool
 
 Verify that the currently stored credential is still valid.
 
+::: {.doc-text}
+
 In self-hosted/token mode this checks the auth token obtained from login();
 in Cloud mode it checks the API key set via set_cloud_api_key(). Tokens
 issued by login() are temporary and eventually expire, after which you must
@@ -281,31 +413,46 @@ log in again.
 This function never raises: any error (network failure, missing credential,
 expired or rejected token, non-2xx response) results in a return value of
 False.
+:::
 
-Args:
-    check_server: If True (default), contact the server to confirm the
-        credential is valid — self-hosted posts to /api/auth/verify, while
-        Cloud mode fetches /api/me. If False, perform only a local check
-        (equivalent to is_logged_in()) with no network request.
+## Parameters {.doc-parameters}
 
-Returns:
-    True if the credential is valid (or, when check_server is False, simply
+::: {.doc-definition-items}
+<code>[check_server]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [bool]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[True]{.va}]{.doc-parameter-default}</code>
+
+:   If True (default), contact the server to confirm the
+    credential is valid — self-hosted posts to /api/auth/verify, while
+    Cloud mode fetches /api/me. If False, perform only a local check
+    (equivalent to is_logged_in()) with no network request.
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [bool]{.doc-parameter-annotation}</code>
+
+:   True if the credential is valid (or, when check_server is False, simply
+
     present), False otherwise.
+:::
 
-Example:
-    ```python
-    import umami
+## Example {.doc-example}
 
-    umami.set_url_base('https://umami.example.com')
-    umami.login('admin', 'super-secret')
-    if not umami.verify_token():
-        umami.login('admin', 'super-secret')  # token expired
-    ```
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+umami.login('admin', 'super-secret')
+if not umami.verify_token():
+    umami.login('admin', 'super-secret')  # token expired
+```
 
 verify_token_async(check_server: bool = True) -> bool
 
 Verify that the currently stored credential is still valid.
 
+::: {.doc-text}
+
 In self-hosted/token mode this checks the auth token obtained from login();
 in Cloud mode it checks the API key set via set_cloud_api_key(). Tokens
 issued by login() are temporary and eventually expire, after which you must
@@ -314,26 +461,39 @@ log in again.
 This function never raises: any error (network failure, missing credential,
 expired or rejected token, non-2xx response) results in a return value of
 False.
+:::
 
-Args:
-    check_server: If True (default), contact the server to confirm the
-        credential is valid — self-hosted posts to /api/auth/verify, while
-        Cloud mode fetches /api/me. If False, perform only a local check
-        (equivalent to is_logged_in()) with no network request.
+## Parameters {.doc-parameters}
 
-Returns:
-    True if the credential is valid (or, when check_server is False, simply
+::: {.doc-definition-items}
+<code>[check_server]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [bool]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[True]{.va}]{.doc-parameter-default}</code>
+
+:   If True (default), contact the server to confirm the
+    credential is valid — self-hosted posts to /api/auth/verify, while
+    Cloud mode fetches /api/me. If False, perform only a local check
+    (equivalent to is_logged_in()) with no network request.
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [bool]{.doc-parameter-annotation}</code>
+
+:   True if the credential is valid (or, when check_server is False, simply
+
     present), False otherwise.
+:::
 
-Example:
-    ```python
-    import umami
+## Example {.doc-example}
 
-    umami.set_url_base('https://umami.example.com')
-    await umami.login_async('admin', 'super-secret')
-    if not await umami.verify_token_async():
-        await umami.login_async('admin', 'super-secret')  # token expired
-    ```
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+await umami.login_async('admin', 'super-secret')
+if not await umami.verify_token_async():
+    await umami.login_async('admin', 'super-secret')  # token expired
+```
 
 
 ## Sending events
@@ -341,367 +501,689 @@ Example:
 Send custom events, revenue, and page views. No login required — only a URL base and a website id/hostname.
 
 
-new_event(event_name: str, hostname: str | None = None, url: str = '/', website_id: str | None = None, title: str | None = None, custom_data: Dict[str, Any] | None = None, referrer: str = '', language: str = 'en-US', screen: str = '1920x1080', ip_address: str | None = None, distinct_id: str | int | None = None) -> dict
+new_event(event_name: str, hostname: Optional[str] = None, url: str = '/', website_id: Optional[str] = None, title: Optional[str] = None, custom_data: Optional[Dict[str, Any]] = None, referrer: str = '', language: str = 'en-US', screen: str = '1920x1080', ip_address: Optional[str] = None, distinct_id: Optional[Union[str, int]] = None) -> dict
 
-Create a new custom event in Umami for the given website_id and hostname
-(both fall back to the defaults set via set_website_id() and set_hostname()
-when omitted). The event appears in the traffic for the given url and in
-the events section of your Umami website page. Login is not required; you
-only need set_url_base() (self-hosted) or set_cloud_api_key() (Cloud), plus
-a website_id and hostname.
+Create a new custom event in Umami for the given website_id and hostname (both fall back to the defaults set via set_website_id() and set_hostname() when omitted). The event appears in the traffic for the given url and in the events section of your Umami website page. Login is not required; you only need set_url_base() (self-hosted) or set_cloud_api_key() (Cloud), plus a website_id and hostname.
+
+::: {.doc-text}
 
 If tracking has been turned off with disable(), the inputs are still
 validated but no HTTP request is made and an empty dict is returned.
+:::
 
-Args:
-    event_name: The name of your custom event (e.g. 'Purchase-Course').
-    hostname: Optional hostname identifying the client
-        (e.g. 'test_domain.com'); overrides the set_hostname() value.
-    url: The URL associated with the event (e.g. '/account/new').
-        Defaults to '/'.
-    website_id: Optional Umami website ID; overrides the set_website_id()
-        value.
-    title: The display title of the event. Defaults to event_name when
-        omitted.
-    custom_data: Additional key/value data sent with the event. Not shown
-        in the UI but available through the API. Defaults to an empty dict.
-    referrer: The referrer of the client, if any. Defaults to ''.
-    language: The language of the event/client. Defaults to 'en-US'.
-    screen: The screen resolution of the client. Defaults to '1920x1080'.
-    ip_address: Optional true IP address of the user, useful when sending
-        events from server-side request handlers.
-    distinct_id: Optional Umami distinct ID for the user, as a string or
-        integer, sent to the API as the payload field 'id'. Blank or
-        whitespace-only values are ignored (no id is sent).
+## Parameters {.doc-parameters}
 
-Returns:
-    The JSON response from the Umami API as a dict, or an empty dict if
+::: {.doc-definition-items}
+<code>[event_name]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   The name of your custom event (e.g. 'Purchase-Course').
+
+<code>[hostname]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional hostname identifying the client
+    (e.g. 'test_domain.com'); overrides the set_hostname() value.
+
+<code>[url]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;/&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The URL associated with the event (e.g. '/account/new').
+    Defaults to '/'.
+
+<code>[website_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional Umami website ID; overrides the set_website_id()
+    value.
+
+<code>[title]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   The display title of the event. Defaults to event_name when
+    omitted.
+
+<code>[custom_data]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[Dict[str, Any]]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Additional key/value data sent with the event. Not shown
+    in the UI but available through the API. Defaults to an empty dict.
+
+<code>[referrer]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The referrer of the client, if any. Defaults to ''.
+
+<code>[language]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;en-US&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The language of the event/client. Defaults to 'en-US'.
+
+<code>[screen]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;1920x1080&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The screen resolution of the client. Defaults to '1920x1080'.
+
+<code>[ip_address]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional true IP address of the user, useful when sending
+    events from server-side request handlers.
+
+<code>[distinct_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[Union[str, int]]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional Umami distinct ID for the user, as a string or
+    integer, sent to the API as the payload field 'id'. Blank or
+    whitespace-only values are ignored (no id is sent).
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [dict]{.doc-parameter-annotation}</code>
+
+:   The JSON response from the Umami API as a dict, or an empty dict if
+
     tracking is disabled.
+:::
 
-Raises:
-    OperationNotAllowedError: If neither set_url_base() nor
-        set_cloud_api_key() has been called.
-    ValidationError: If event_name is blank, if hostname or website_id is
-        not set (here or via set_hostname()/set_website_id()), or if
-        distinct_id is a bool or any type other than str or int.
-    httpx.HTTPStatusError: If Umami returns a non-2xx response (only when
-        tracking is enabled).
+## Raises {.doc-raises}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code> [OperationNotAllowedError]{.doc-parameter-annotation}</code>
 
-    umami.set_url_base('https://umami.example.com')
-    umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
-    umami.set_hostname('example.com')
-    umami.new_event(
-        event_name='Purchase-Course',
-        url='/checkout',
-        custom_data={'plan': 'pro'},
-    )
-    ```
+:   If neither set_url_base() nor
+    set_cloud_api_key() has been called.
 
-new_event_async(event_name: str, hostname: str | None = None, url: str = '/', website_id: str | None = None, title: str | None = None, custom_data: Dict[str, Any] | None = None, referrer: str = '', language: str = 'en-US', screen: str = '1920x1080', ip_address: str | None = None, distinct_id: str | int | None = None) -> dict
+<code> [ValidationError]{.doc-parameter-annotation}</code>
 
-Create a new custom event in Umami for the given website_id and hostname
-(both fall back to the defaults set via set_website_id() and set_hostname()
-when omitted). The event appears in the traffic for the given url and in
-the events section of your Umami website page. Login is not required; you
-only need set_url_base() (self-hosted) or set_cloud_api_key() (Cloud), plus
-a website_id and hostname.
+:   If event_name is blank, if hostname or website_id is
+    not set (here or via set_hostname()/set_website_id()), or if
+    distinct_id is a bool or any type other than str or int.
+
+<code> [httpx.HTTPStatusError]{.doc-parameter-annotation}</code>
+
+:   If Umami returns a non-2xx response (only when
+    tracking is enabled).
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
+umami.set_hostname('example.com')
+umami.new_event(
+    event_name='Purchase-Course',
+    url='/checkout',
+    custom_data={'plan': 'pro'},
+)
+```
+
+new_event_async(event_name: str, hostname: Optional[str] = None, url: str = '/', website_id: Optional[str] = None, title: Optional[str] = None, custom_data: Optional[Dict[str, Any]] = None, referrer: str = '', language: str = 'en-US', screen: str = '1920x1080', ip_address: Optional[str] = None, distinct_id: Optional[Union[str, int]] = None) -> dict
+
+Create a new custom event in Umami for the given website_id and hostname (both fall back to the defaults set via set_website_id() and set_hostname() when omitted). The event appears in the traffic for the given url and in the events section of your Umami website page. Login is not required; you only need set_url_base() (self-hosted) or set_cloud_api_key() (Cloud), plus a website_id and hostname.
+
+::: {.doc-text}
 
 If tracking has been turned off with disable(), the inputs are still
 validated but no HTTP request is made and an empty dict is returned.
+:::
 
-Args:
-    event_name: The name of your custom event (e.g. 'Purchase-Course').
-    hostname: Optional hostname identifying the client
-        (e.g. 'test_domain.com'); overrides the set_hostname() value.
-    url: The URL associated with the event (e.g. '/account/new').
-        Defaults to '/'.
-    website_id: Optional Umami website ID; overrides the set_website_id()
-        value.
-    title: The display title of the event. Defaults to event_name when
-        omitted.
-    custom_data: Additional key/value data sent with the event. Not shown
-        in the UI but available through the API. Defaults to an empty dict.
-    referrer: The referrer of the client, if any. Defaults to ''.
-    language: The language of the event/client. Defaults to 'en-US'.
-    screen: The screen resolution of the client. Defaults to '1920x1080'.
-    ip_address: Optional true IP address of the user, useful when sending
-        events from server-side request handlers.
-    distinct_id: Optional Umami distinct ID for the user, as a string or
-        integer, sent to the API as the payload field 'id'. Blank or
-        whitespace-only values are ignored (no id is sent).
+## Parameters {.doc-parameters}
 
-Returns:
-    The JSON response from the Umami API as a dict, or an empty dict if
+::: {.doc-definition-items}
+<code>[event_name]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   The name of your custom event (e.g. 'Purchase-Course').
+
+<code>[hostname]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional hostname identifying the client
+    (e.g. 'test_domain.com'); overrides the set_hostname() value.
+
+<code>[url]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;/&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The URL associated with the event (e.g. '/account/new').
+    Defaults to '/'.
+
+<code>[website_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional Umami website ID; overrides the set_website_id()
+    value.
+
+<code>[title]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   The display title of the event. Defaults to event_name when
+    omitted.
+
+<code>[custom_data]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[Dict[str, Any]]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Additional key/value data sent with the event. Not shown
+    in the UI but available through the API. Defaults to an empty dict.
+
+<code>[referrer]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The referrer of the client, if any. Defaults to ''.
+
+<code>[language]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;en-US&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The language of the event/client. Defaults to 'en-US'.
+
+<code>[screen]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;1920x1080&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The screen resolution of the client. Defaults to '1920x1080'.
+
+<code>[ip_address]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional true IP address of the user, useful when sending
+    events from server-side request handlers.
+
+<code>[distinct_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[Union[str, int]]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional Umami distinct ID for the user, as a string or
+    integer, sent to the API as the payload field 'id'. Blank or
+    whitespace-only values are ignored (no id is sent).
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [dict]{.doc-parameter-annotation}</code>
+
+:   The JSON response from the Umami API as a dict, or an empty dict if
+
     tracking is disabled.
+:::
 
-Raises:
-    OperationNotAllowedError: If neither set_url_base() nor
-        set_cloud_api_key() has been called.
-    ValidationError: If event_name is blank, if hostname or website_id is
-        not set (here or via set_hostname()/set_website_id()), or if
-        distinct_id is a bool or any type other than str or int.
-    httpx.HTTPStatusError: If Umami returns a non-2xx response (only when
-        tracking is enabled).
+## Raises {.doc-raises}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code> [OperationNotAllowedError]{.doc-parameter-annotation}</code>
 
-    umami.set_url_base('https://umami.example.com')
-    umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
-    umami.set_hostname('example.com')
-    await umami.new_event_async(
-        event_name='Purchase-Course',
-        url='/checkout',
-        custom_data={'plan': 'pro'},
-    )
-    ```
+:   If neither set_url_base() nor
+    set_cloud_api_key() has been called.
 
-new_revenue_event(revenue: float, currency: str = 'USD', event_name: str = 'revenue', hostname: str | None = None, url: str = '/', website_id: str | None = None, title: str | None = None, custom_data: Dict[str, Any] | None = None, referrer: str = '', language: str = 'en-US', screen: str = '1920x1080', ip_address: str | None = None, distinct_id: str | int | None = None) -> dict
+<code> [ValidationError]{.doc-parameter-annotation}</code>
 
-Create a new revenue event in Umami. This is a convenience wrapper around
-new_event() that automatically includes the revenue and currency
-properties required by Umami's revenue tracking.
+:   If event_name is blank, if hostname or website_id is
+    not set (here or via set_hostname()/set_website_id()), or if
+    distinct_id is a bool or any type other than str or int.
+
+<code> [httpx.HTTPStatusError]{.doc-parameter-annotation}</code>
+
+:   If Umami returns a non-2xx response (only when
+    tracking is enabled).
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
+umami.set_hostname('example.com')
+await umami.new_event_async(
+    event_name='Purchase-Course',
+    url='/checkout',
+    custom_data={'plan': 'pro'},
+)
+```
+
+new_revenue_event(revenue: float, currency: str = 'USD', event_name: str = 'revenue', hostname: Optional[str] = None, url: str = '/', website_id: Optional[str] = None, title: Optional[str] = None, custom_data: Optional[Dict[str, Any]] = None, referrer: str = '', language: str = 'en-US', screen: str = '1920x1080', ip_address: Optional[str] = None, distinct_id: Optional[Union[str, int]] = None) -> dict
+
+Create a new revenue event in Umami. This is a convenience wrapper around new_event() that automatically includes the revenue and currency properties required by Umami's revenue tracking.
+
+::: {.doc-text}
 
 Requires set_url_base() (or set_cloud_api_key() for Cloud mode) and a
 website_id and hostname, either set globally via
 set_website_id()/set_hostname() or passed here. Login is not required to
 send events. If tracking has been turned off with disable(), the inputs are
 still validated but no HTTP request is made and an empty dict is returned.
+:::
 
-Args:
-    revenue: The monetary amount of the transaction. Must be a number
-        (int or float) >= 0.
-    currency: ISO 4217 currency code (e.g. 'USD', 'EUR'). Must be
-        non-empty. Defaults to 'USD'.
-    event_name: The name of your custom event. Defaults to 'revenue'.
-    hostname: Optional hostname identifying the client (e.g. 'example.com');
-        overrides the set_hostname() value.
-    url: The URL associated with the event (e.g. '/checkout').
-        Defaults to '/'.
-    website_id: Optional Umami website ID; overrides the set_website_id()
-        value.
-    title: The display title of the event. Defaults to event_name when
-        omitted.
-    custom_data: Additional key/value data sent with the event. The
-        'revenue' and 'currency' keys are overwritten by the values above.
-    referrer: The referrer of the client, if any. Defaults to ''.
-    language: The language of the event/client. Defaults to 'en-US'.
-    screen: The screen resolution of the client. Defaults to '1920x1080'.
-    ip_address: Optional true IP address of the user, useful when sending
-        events from server-side request handlers.
-    distinct_id: Optional Umami distinct ID for the user, as a string or
-        integer, sent to the API as the payload field 'id'. Blank or
-        whitespace-only values are ignored (no id is sent).
+## Parameters {.doc-parameters}
 
-Returns:
-    The parsed JSON response from the Umami API as a dict, or an empty dict
+::: {.doc-definition-items}
+<code>[revenue]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [float]{.doc-parameter-annotation}</code>
+
+:   The monetary amount of the transaction. Must be a number
+    (int or float) >= 0.
+
+<code>[currency]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;USD&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   ISO 4217 currency code (e.g. 'USD', 'EUR'). Must be
+    non-empty. Defaults to 'USD'.
+
+<code>[event_name]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;revenue&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The name of your custom event. Defaults to 'revenue'.
+
+<code>[hostname]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional hostname identifying the client (e.g. 'example.com');
+    overrides the set_hostname() value.
+
+<code>[url]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;/&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The URL associated with the event (e.g. '/checkout').
+    Defaults to '/'.
+
+<code>[website_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional Umami website ID; overrides the set_website_id()
+    value.
+
+<code>[title]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   The display title of the event. Defaults to event_name when
+    omitted.
+
+<code>[custom_data]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[Dict[str, Any]]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Additional key/value data sent with the event. The
+    'revenue' and 'currency' keys are overwritten by the values above.
+
+<code>[referrer]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The referrer of the client, if any. Defaults to ''.
+
+<code>[language]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;en-US&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The language of the event/client. Defaults to 'en-US'.
+
+<code>[screen]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;1920x1080&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The screen resolution of the client. Defaults to '1920x1080'.
+
+<code>[ip_address]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional true IP address of the user, useful when sending
+    events from server-side request handlers.
+
+<code>[distinct_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[Union[str, int]]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional Umami distinct ID for the user, as a string or
+    integer, sent to the API as the payload field 'id'. Blank or
+    whitespace-only values are ignored (no id is sent).
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [dict]{.doc-parameter-annotation}</code>
+
+:   The parsed JSON response from the Umami API as a dict, or an empty dict
+
     if tracking is disabled.
+:::
 
-Raises:
-    ValidationError: If revenue is not a number, revenue is negative,
-        currency or event_name is blank, distinct_id is an invalid type, or
-        hostname or website_id is not set (here or via
-        set_hostname()/set_website_id()).
-    OperationNotAllowedError: If neither set_url_base() nor
-        set_cloud_api_key() has been called.
-    httpx.HTTPStatusError: If the Umami API returns a non-2xx response.
+## Raises {.doc-raises}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code> [ValidationError]{.doc-parameter-annotation}</code>
 
-    umami.set_url_base('https://umami.example.com')
-    umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
-    umami.set_hostname('example.com')
-    umami.new_revenue_event(
-        revenue=19.99,
-        currency='USD',
-        event_name='checkout-cart',
-        url='/checkout',
-    )
-    ```
+:   If revenue is not a number, revenue is negative,
+    currency or event_name is blank, distinct_id is an invalid type, or
+    hostname or website_id is not set (here or via
+    set_hostname()/set_website_id()).
 
-new_revenue_event_async(revenue: float, currency: str = 'USD', event_name: str = 'revenue', hostname: str | None = None, url: str = '/', website_id: str | None = None, title: str | None = None, custom_data: Dict[str, Any] | None = None, referrer: str = '', language: str = 'en-US', screen: str = '1920x1080', ip_address: str | None = None, distinct_id: str | int | None = None) -> dict
+<code> [OperationNotAllowedError]{.doc-parameter-annotation}</code>
 
-Create a new revenue event in Umami. This is a convenience wrapper around
-new_event_async() that automatically includes the revenue and currency
-properties required by Umami's revenue tracking.
+:   If neither set_url_base() nor
+    set_cloud_api_key() has been called.
+
+<code> [httpx.HTTPStatusError]{.doc-parameter-annotation}</code>
+
+:   If the Umami API returns a non-2xx response.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
+umami.set_hostname('example.com')
+umami.new_revenue_event(
+    revenue=19.99,
+    currency='USD',
+    event_name='checkout-cart',
+    url='/checkout',
+)
+```
+
+new_revenue_event_async(revenue: float, currency: str = 'USD', event_name: str = 'revenue', hostname: Optional[str] = None, url: str = '/', website_id: Optional[str] = None, title: Optional[str] = None, custom_data: Optional[Dict[str, Any]] = None, referrer: str = '', language: str = 'en-US', screen: str = '1920x1080', ip_address: Optional[str] = None, distinct_id: Optional[Union[str, int]] = None) -> dict
+
+Create a new revenue event in Umami. This is a convenience wrapper around new_event_async() that automatically includes the revenue and currency properties required by Umami's revenue tracking.
+
+::: {.doc-text}
 
 Requires set_url_base() (or set_cloud_api_key() for Cloud mode) and a
 website_id and hostname, either set globally via
 set_website_id()/set_hostname() or passed here. Login is not required to
 send events. If tracking has been turned off with disable(), the inputs are
 still validated but no HTTP request is made and an empty dict is returned.
+:::
 
-Args:
-    revenue: The monetary amount of the transaction. Must be a number
-        (int or float) >= 0.
-    currency: ISO 4217 currency code (e.g. 'USD', 'EUR'). Must be
-        non-empty. Defaults to 'USD'.
-    event_name: The name of your custom event. Defaults to 'revenue'.
-    hostname: Optional hostname identifying the client (e.g. 'example.com');
-        overrides the set_hostname() value.
-    url: The URL associated with the event (e.g. '/checkout').
-        Defaults to '/'.
-    website_id: Optional Umami website ID; overrides the set_website_id()
-        value.
-    title: The display title of the event. Defaults to event_name when
-        omitted.
-    custom_data: Additional key/value data sent with the event. The
-        'revenue' and 'currency' keys are overwritten by the values above.
-    referrer: The referrer of the client, if any. Defaults to ''.
-    language: The language of the event/client. Defaults to 'en-US'.
-    screen: The screen resolution of the client. Defaults to '1920x1080'.
-    ip_address: Optional true IP address of the user, useful when sending
-        events from server-side request handlers.
-    distinct_id: Optional Umami distinct ID for the user, as a string or
-        integer, sent to the API as the payload field 'id'. Blank or
-        whitespace-only values are ignored (no id is sent).
+## Parameters {.doc-parameters}
 
-Returns:
-    The parsed JSON response from the Umami API as a dict, or an empty dict
+::: {.doc-definition-items}
+<code>[revenue]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [float]{.doc-parameter-annotation}</code>
+
+:   The monetary amount of the transaction. Must be a number
+    (int or float) >= 0.
+
+<code>[currency]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;USD&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   ISO 4217 currency code (e.g. 'USD', 'EUR'). Must be
+    non-empty. Defaults to 'USD'.
+
+<code>[event_name]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;revenue&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The name of your custom event. Defaults to 'revenue'.
+
+<code>[hostname]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional hostname identifying the client (e.g. 'example.com');
+    overrides the set_hostname() value.
+
+<code>[url]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;/&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The URL associated with the event (e.g. '/checkout').
+    Defaults to '/'.
+
+<code>[website_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional Umami website ID; overrides the set_website_id()
+    value.
+
+<code>[title]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   The display title of the event. Defaults to event_name when
+    omitted.
+
+<code>[custom_data]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[Dict[str, Any]]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Additional key/value data sent with the event. The
+    'revenue' and 'currency' keys are overwritten by the values above.
+
+<code>[referrer]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The referrer of the client, if any. Defaults to ''.
+
+<code>[language]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;en-US&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The language of the event/client. Defaults to 'en-US'.
+
+<code>[screen]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;1920x1080&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The screen resolution of the client. Defaults to '1920x1080'.
+
+<code>[ip_address]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional true IP address of the user, useful when sending
+    events from server-side request handlers.
+
+<code>[distinct_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[Union[str, int]]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional Umami distinct ID for the user, as a string or
+    integer, sent to the API as the payload field 'id'. Blank or
+    whitespace-only values are ignored (no id is sent).
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [dict]{.doc-parameter-annotation}</code>
+
+:   The parsed JSON response from the Umami API as a dict, or an empty dict
+
     if tracking is disabled.
+:::
 
-Raises:
-    ValidationError: If revenue is not a number, revenue is negative,
-        currency or event_name is blank, distinct_id is an invalid type, or
-        hostname or website_id is not set (here or via
-        set_hostname()/set_website_id()).
-    OperationNotAllowedError: If neither set_url_base() nor
-        set_cloud_api_key() has been called.
-    httpx.HTTPStatusError: If the Umami API returns a non-2xx response.
+## Raises {.doc-raises}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code> [ValidationError]{.doc-parameter-annotation}</code>
 
-    umami.set_url_base('https://umami.example.com')
-    umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
-    umami.set_hostname('example.com')
-    await umami.new_revenue_event_async(
-        revenue=19.99,
-        currency='USD',
-        event_name='checkout-cart',
-        url='/checkout',
-    )
-    ```
+:   If revenue is not a number, revenue is negative,
+    currency or event_name is blank, distinct_id is an invalid type, or
+    hostname or website_id is not set (here or via
+    set_hostname()/set_website_id()).
 
-new_page_view(page_title: str, url: str, hostname: str | None = None, website_id: str | None = None, referrer: str = '', language: str = 'en-US', screen: str = '1920x1080', ua: str = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', ip_address: str | None = None, distinct_id: str | int | None = None) -> dict
+<code> [OperationNotAllowedError]{.doc-parameter-annotation}</code>
 
-Create a new page view event in Umami for the given website_id and hostname
-(both fall back to the defaults set via set_website_id() and set_hostname()
-when omitted). This is equivalent to what happens when a visitor views a
-page and the JS library records it.
+:   If neither set_url_base() nor
+    set_cloud_api_key() has been called.
 
-Requires set_url_base() (or set_cloud_api_key() for Cloud mode) and a
-website_id and hostname, either set globally via
-set_website_id()/set_hostname() or passed here. Login is not required to
-send page views. If tracking has been turned off with disable(), the input
-is validated but no HTTP request is made and an empty dict is returned.
+<code> [httpx.HTTPStatusError]{.doc-parameter-annotation}</code>
 
-Args:
-    page_title: The title of the page view to record (required).
-    url: The URL of the page view to record (e.g. '/account/new').
-    hostname: Optional hostname identifying the client (e.g. 'example.com');
-        overrides the set_hostname() value.
-    website_id: Optional Umami website ID; overrides the set_website_id()
-        value.
-    referrer: Optional referrer of the client, if any (the location that
-        led them to this page). Defaults to ''.
-    language: Optional language of the event/client. Defaults to 'en-US'.
-    screen: Optional screen resolution of the client. Defaults to
-        '1920x1080'.
-    ua: Optional user-agent string of the client. Defaults to a browser
-        user-agent because Umami blocks non-browser user agents by default.
-    ip_address: Optional true IP address of the user, useful when sending
-        page views from server-side request handlers.
-    distinct_id: Optional Umami distinct ID for the user, as a string or
-        integer, sent to the API as the payload field 'id'. Blank or
-        whitespace-only values are ignored (no id is sent).
+:   If the Umami API returns a non-2xx response.
+:::
 
-Returns:
-    The JSON response from the Umami API as a dict, or an empty dict if
-    tracking is disabled.
+## Example {.doc-example}
 
-Raises:
-    OperationNotAllowedError: If neither set_url_base() nor
-        set_cloud_api_key() has been called.
-    ValidationError: If hostname or website_id is not set (here or via
-        set_hostname()/set_website_id()), or if distinct_id is a bool or
-        any type other than str or int.
-    httpx.HTTPStatusError: If Umami returns a non-2xx response (only when
-        tracking is enabled).
+```python
+import umami
 
-Example:
-    ```python
-    import umami
+umami.set_url_base('https://umami.example.com')
+umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
+umami.set_hostname('example.com')
+await umami.new_revenue_event_async(
+    revenue=19.99,
+    currency='USD',
+    event_name='checkout-cart',
+    url='/checkout',
+)
+```
 
-    umami.set_url_base('https://umami.example.com')
-    umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
-    umami.set_hostname('example.com')
-    umami.new_page_view(page_title='Home', url='/')
-    ```
+new_page_view(page_title: str, url: str, hostname: Optional[str] = None, website_id: Optional[str] = None, referrer: str = '', language: str = 'en-US', screen: str = '1920x1080', ua: str = event_user_agent, ip_address: Optional[str] = None, distinct_id: Optional[Union[str, int]] = None) -> dict
 
-new_page_view_async(page_title: str, url: str, hostname: str | None = None, website_id: str | None = None, referrer: str = '', language: str = 'en-US', screen: str = '1920x1080', ua: str = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', ip_address: str | None = None, distinct_id: str | int | None = None) -> dict
+Create a new page view event in Umami for the given website_id and hostname (both fall back to the defaults set via set_website_id() and set_hostname() when omitted). This is equivalent to what happens when a visitor views a page and the JS library records it.
 
-Create a new page view event in Umami for the given website_id and hostname
-(both fall back to the defaults set via set_website_id() and set_hostname()
-when omitted). This is equivalent to what happens when a visitor views a
-page and the JS library records it.
+::: {.doc-text}
 
 Requires set_url_base() (or set_cloud_api_key() for Cloud mode) and a
 website_id and hostname, either set globally via
 set_website_id()/set_hostname() or passed here. Login is not required to
 send page views. If tracking has been turned off with disable(), the input
 is validated but no HTTP request is made and an empty dict is returned.
+:::
 
-Args:
-    page_title: The title of the page view to record (required).
-    url: The URL of the page view to record (e.g. '/account/new').
-    hostname: Optional hostname identifying the client (e.g. 'example.com');
-        overrides the set_hostname() value.
-    website_id: Optional Umami website ID; overrides the set_website_id()
-        value.
-    referrer: Optional referrer of the client, if any (the location that
-        led them to this page). Defaults to ''.
-    language: Optional language of the event/client. Defaults to 'en-US'.
-    screen: Optional screen resolution of the client. Defaults to
-        '1920x1080'.
-    ua: Optional user-agent string of the client. Defaults to a browser
-        user-agent because Umami blocks non-browser user agents by default.
-    ip_address: Optional true IP address of the user, useful when sending
-        page views from server-side request handlers.
-    distinct_id: Optional Umami distinct ID for the user, as a string or
-        integer, sent to the API as the payload field 'id'. Blank or
-        whitespace-only values are ignored (no id is sent).
+## Parameters {.doc-parameters}
 
-Returns:
-    The JSON response from the Umami API as a dict, or an empty dict if
+::: {.doc-definition-items}
+<code>[page_title]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   The title of the page view to record (required).
+
+<code>[url]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   The URL of the page view to record (e.g. '/account/new').
+
+<code>[hostname]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional hostname identifying the client (e.g. 'example.com');
+    overrides the set_hostname() value.
+
+<code>[website_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional Umami website ID; overrides the set_website_id()
+    value.
+
+<code>[referrer]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   Optional referrer of the client, if any (the location that
+    led them to this page). Defaults to ''.
+
+<code>[language]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;en-US&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   Optional language of the event/client. Defaults to 'en-US'.
+
+<code>[screen]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;1920x1080&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   Optional screen resolution of the client. Defaults to
+    '1920x1080'.
+
+<code>[ua]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [event_user_agent]{.doc-parameter-default}</code>
+
+:   Optional user-agent string of the client. Defaults to a browser
+    user-agent because Umami blocks non-browser user agents by default.
+
+<code>[ip_address]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional true IP address of the user, useful when sending
+    page views from server-side request handlers.
+
+<code>[distinct_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[Union[str, int]]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional Umami distinct ID for the user, as a string or
+    integer, sent to the API as the payload field 'id'. Blank or
+    whitespace-only values are ignored (no id is sent).
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [dict]{.doc-parameter-annotation}</code>
+
+:   The JSON response from the Umami API as a dict, or an empty dict if
+
     tracking is disabled.
+:::
 
-Raises:
-    OperationNotAllowedError: If neither set_url_base() nor
-        set_cloud_api_key() has been called.
-    ValidationError: If hostname or website_id is not set (here or via
-        set_hostname()/set_website_id()), or if distinct_id is a bool or
-        any type other than str or int.
-    httpx.HTTPStatusError: If Umami returns a non-2xx response (only when
-        tracking is enabled).
+## Raises {.doc-raises}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code> [OperationNotAllowedError]{.doc-parameter-annotation}</code>
 
-    umami.set_url_base('https://umami.example.com')
-    umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
-    umami.set_hostname('example.com')
-    await umami.new_page_view_async(page_title='Home', url='/')
-    ```
+:   If neither set_url_base() nor
+    set_cloud_api_key() has been called.
+
+<code> [ValidationError]{.doc-parameter-annotation}</code>
+
+:   If hostname or website_id is not set (here or via
+    set_hostname()/set_website_id()), or if distinct_id is a bool or
+    any type other than str or int.
+
+<code> [httpx.HTTPStatusError]{.doc-parameter-annotation}</code>
+
+:   If Umami returns a non-2xx response (only when
+    tracking is enabled).
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
+umami.set_hostname('example.com')
+umami.new_page_view(page_title='Home', url='/')
+```
+
+new_page_view_async(page_title: str, url: str, hostname: Optional[str] = None, website_id: Optional[str] = None, referrer: str = '', language: str = 'en-US', screen: str = '1920x1080', ua: str = event_user_agent, ip_address: Optional[str] = None, distinct_id: Optional[Union[str, int]] = None) -> dict
+
+Create a new page view event in Umami for the given website_id and hostname (both fall back to the defaults set via set_website_id() and set_hostname() when omitted). This is equivalent to what happens when a visitor views a page and the JS library records it.
+
+::: {.doc-text}
+
+Requires set_url_base() (or set_cloud_api_key() for Cloud mode) and a
+website_id and hostname, either set globally via
+set_website_id()/set_hostname() or passed here. Login is not required to
+send page views. If tracking has been turned off with disable(), the input
+is validated but no HTTP request is made and an empty dict is returned.
+:::
+
+## Parameters {.doc-parameters}
+
+::: {.doc-definition-items}
+<code>[page_title]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   The title of the page view to record (required).
+
+<code>[url]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   The URL of the page view to record (e.g. '/account/new').
+
+<code>[hostname]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional hostname identifying the client (e.g. 'example.com');
+    overrides the set_hostname() value.
+
+<code>[website_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional Umami website ID; overrides the set_website_id()
+    value.
+
+<code>[referrer]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   Optional referrer of the client, if any (the location that
+    led them to this page). Defaults to ''.
+
+<code>[language]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;en-US&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   Optional language of the event/client. Defaults to 'en-US'.
+
+<code>[screen]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;1920x1080&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   Optional screen resolution of the client. Defaults to
+    '1920x1080'.
+
+<code>[ua]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [event_user_agent]{.doc-parameter-default}</code>
+
+:   Optional user-agent string of the client. Defaults to a browser
+    user-agent because Umami blocks non-browser user agents by default.
+
+<code>[ip_address]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional true IP address of the user, useful when sending
+    page views from server-side request handlers.
+
+<code>[distinct_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[Union[str, int]]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional Umami distinct ID for the user, as a string or
+    integer, sent to the API as the payload field 'id'. Blank or
+    whitespace-only values are ignored (no id is sent).
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [dict]{.doc-parameter-annotation}</code>
+
+:   The JSON response from the Umami API as a dict, or an empty dict if
+
+    tracking is disabled.
+:::
+
+## Raises {.doc-raises}
+
+::: {.doc-definition-items}
+<code> [OperationNotAllowedError]{.doc-parameter-annotation}</code>
+
+:   If neither set_url_base() nor
+    set_cloud_api_key() has been called.
+
+<code> [ValidationError]{.doc-parameter-annotation}</code>
+
+:   If hostname or website_id is not set (here or via
+    set_hostname()/set_website_id()), or if distinct_id is a bool or
+    any type other than str or int.
+
+<code> [httpx.HTTPStatusError]{.doc-parameter-annotation}</code>
+
+:   If Umami returns a non-2xx response (only when
+    tracking is enabled).
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
+umami.set_hostname('example.com')
+await umami.new_page_view_async(page_title='Home', url='/')
+```
 
 
 ## Querying stats
@@ -709,221 +1191,431 @@ Example:
 Read analytics back out. Requires login (or a Cloud API key).
 
 
-websites() -> list[umami.models.Website]
+websites() -> list[models.Website]
 
 All the websites that are registered in your Umami instance.
+
+::: {.doc-text}
 
 Requires authentication: call login() (self-hosted) or set_cloud_api_key()
 (Umami Cloud) first. In self-hosted mode you must also have called
 set_url_base().
+:::
 
-Returns:
-    A list of models.Website models. Umami pages this endpoint; the
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [list[models.Website]]{.doc-parameter-annotation}</code>
+
+:   A list of models.Website models. Umami pages this endpoint; the
+
     package requests every page and returns the complete list.
+:::
 
-Raises:
-    OperationNotAllowedError: If set_url_base() has not been called (and no
-        Cloud API key is set), or if no credential is present (neither a
-        login token nor a Cloud API key).
-    httpx.HTTPStatusError: If the Umami API returns a non-2xx response.
+## Raises {.doc-raises}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code> [OperationNotAllowedError]{.doc-parameter-annotation}</code>
 
-    umami.set_url_base('https://umami.example.com')
-    umami.login(username, password)
-    for site in umami.websites():
-        print(site.name, site.domain)
-    ```
+:   If set_url_base() has not been called (and no
+    Cloud API key is set), or if no credential is present (neither a
+    login token nor a Cloud API key).
 
-websites_async() -> list[umami.models.Website]
+<code> [httpx.HTTPStatusError]{.doc-parameter-annotation}</code>
+
+:   If the Umami API returns a non-2xx response.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+umami.login(username, password)
+for site in umami.websites():
+    print(site.name, site.domain)
+```
+
+websites_async() -> list[models.Website]
 
 All the websites that are registered in your Umami instance.
+
+::: {.doc-text}
 
 Requires authentication: call login() (self-hosted) or set_cloud_api_key()
 (Umami Cloud) first. In self-hosted mode you must also have called
 set_url_base().
+:::
 
-Returns:
-    A list of models.Website models. Umami pages this endpoint; the
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [list[models.Website]]{.doc-parameter-annotation}</code>
+
+:   A list of models.Website models. Umami pages this endpoint; the
+
     package requests every page and returns the complete list.
+:::
 
-Raises:
-    OperationNotAllowedError: If set_url_base() has not been called (and no
-        Cloud API key is set), or if no credential is present (neither a
-        login token nor a Cloud API key).
-    httpx.HTTPStatusError: If the Umami API returns a non-2xx response.
+## Raises {.doc-raises}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code> [OperationNotAllowedError]{.doc-parameter-annotation}</code>
 
-    umami.set_url_base('https://umami.example.com')
-    await umami.login_async(username, password)
-    for site in await umami.websites_async():
-        print(site.name, site.domain)
-    ```
+:   If set_url_base() has not been called (and no
+    Cloud API key is set), or if no credential is present (neither a
+    login token nor a Cloud API key).
 
-website_stats(start_at: datetime.datetime, end_at: datetime.datetime, website_id: str | None = None, url: str | None = None, referrer: str | None = None, title: str | None = None, query: str | None = None, event: str | None = None, host: str | None = None, os: str | None = None, browser: str | None = None, device: str | None = None, country: str | None = None, region: str | None = None, city: str | None = None) -> umami.models.WebsiteStats
+<code> [httpx.HTTPStatusError]{.doc-parameter-annotation}</code>
+
+:   If the Umami API returns a non-2xx response.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+await umami.login_async(username, password)
+for site in await umami.websites_async():
+    print(site.name, site.domain)
+```
+
+website_stats(start_at: datetime, end_at: datetime, website_id: Optional[str] = None, url: Optional[str] = None, referrer: Optional[str] = None, title: Optional[str] = None, query: Optional[str] = None, event: Optional[str] = None, host: Optional[str] = None, os: Optional[str] = None, browser: Optional[str] = None, device: Optional[str] = None, country: Optional[str] = None, region: Optional[str] = None, city: Optional[str] = None) -> models.WebsiteStats
 
 Retrieves the statistics for a specific website over a date range.
+
+::: {.doc-text}
 
 Requires authentication: call login() (self-hosted) or set_cloud_api_key()
 (Umami Cloud) first. start_at and end_at are converted to epoch
 milliseconds for the API.
+:::
 
-Args:
-    start_at: Start of the date range as a datetime object.
-    end_at: End of the date range as a datetime object.
-    website_id: OPTIONAL: The value of your website_id in Umami (overrides
-        the set_website_id() value).
-    url: OPTIONAL: Filter by URL path.
-    referrer: OPTIONAL: Filter by referrer.
-    title: OPTIONAL: Filter by page title.
-    query: OPTIONAL: Filter by query string.
-    event: OPTIONAL: Filter by event name.
-    host: OPTIONAL: Filter by hostname.
-    os: OPTIONAL: Filter by operating system.
-    browser: OPTIONAL: Filter by browser.
-    device: OPTIONAL: Filter by device (e.g. 'Mobile').
-    country: OPTIONAL: Filter by country.
-    region: OPTIONAL: Filter by region/state/province.
-    city: OPTIONAL: Filter by city.
+## Parameters {.doc-parameters}
 
-Returns:
-    A models.WebsiteStats with the aggregated pageviews, visitors, visits,
+::: {.doc-definition-items}
+<code>[start_at]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [datetime]{.doc-parameter-annotation}</code>
+
+:   Start of the date range as a datetime object.
+
+<code>[end_at]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [datetime]{.doc-parameter-annotation}</code>
+
+:   End of the date range as a datetime object.
+
+<code>[website_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: The value of your website_id in Umami (overrides
+    the set_website_id() value).
+
+<code>[url]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by URL path.
+
+<code>[referrer]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by referrer.
+
+<code>[title]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by page title.
+
+<code>[query]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by query string.
+
+<code>[event]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by event name.
+
+<code>[host]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by hostname.
+
+<code>[os]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by operating system.
+
+<code>[browser]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by browser.
+
+<code>[device]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by device (e.g. 'Mobile').
+
+<code>[country]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by country.
+
+<code>[region]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by region/state/province.
+
+<code>[city]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by city.
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [models.WebsiteStats]{.doc-parameter-annotation}</code>
+
+:   A models.WebsiteStats with the aggregated pageviews, visitors, visits,
+
     bounces, and totaltime for the range, plus an optional comparison.
+:::
 
-Raises:
-    OperationNotAllowedError: If set_url_base() has not been called (and no
-        Cloud API key is set), or if no credential is present (neither a
-        login token nor a Cloud API key).
-    httpx.HTTPStatusError: If the Umami API returns a non-2xx response.
+## Raises {.doc-raises}
 
-Example:
-    ```python
-    import datetime
-    import umami
+::: {.doc-definition-items}
+<code> [OperationNotAllowedError]{.doc-parameter-annotation}</code>
 
-    umami.set_url_base('https://umami.example.com')
-    umami.login(username, password)
-    stats = umami.website_stats(
-        start_at=datetime.datetime.now() - datetime.timedelta(days=7),
-        end_at=datetime.datetime.now(),
-    )
-    print(stats.pageviews, stats.visitors)
-    ```
+:   If set_url_base() has not been called (and no
+    Cloud API key is set), or if no credential is present (neither a
+    login token nor a Cloud API key).
 
-website_stats_async(start_at: datetime.datetime, end_at: datetime.datetime, website_id: str | None = None, url: str | None = None, referrer: str | None = None, title: str | None = None, query: str | None = None, event: str | None = None, host: str | None = None, os: str | None = None, browser: str | None = None, device: str | None = None, country: str | None = None, region: str | None = None, city: str | None = None) -> umami.models.WebsiteStats
+<code> [httpx.HTTPStatusError]{.doc-parameter-annotation}</code>
+
+:   If the Umami API returns a non-2xx response.
+:::
+
+## Example {.doc-example}
+
+```python
+import datetime
+import umami
+
+umami.set_url_base('https://umami.example.com')
+umami.login(username, password)
+stats = umami.website_stats(
+    start_at=datetime.datetime.now() - datetime.timedelta(days=7),
+    end_at=datetime.datetime.now(),
+)
+print(stats.pageviews, stats.visitors)
+```
+
+website_stats_async(start_at: datetime, end_at: datetime, website_id: Optional[str] = None, url: Optional[str] = None, referrer: Optional[str] = None, title: Optional[str] = None, query: Optional[str] = None, event: Optional[str] = None, host: Optional[str] = None, os: Optional[str] = None, browser: Optional[str] = None, device: Optional[str] = None, country: Optional[str] = None, region: Optional[str] = None, city: Optional[str] = None) -> models.WebsiteStats
 
 Retrieves the statistics for a specific website over a date range.
+
+::: {.doc-text}
 
 Requires authentication: call login() (self-hosted) or set_cloud_api_key()
 (Umami Cloud) first. start_at and end_at are converted to epoch
 milliseconds for the API.
+:::
 
-Args:
-    start_at: Start of the date range as a datetime object.
-    end_at: End of the date range as a datetime object.
-    website_id: OPTIONAL: The value of your website_id in Umami (overrides
-        the set_website_id() value).
-    url: OPTIONAL: Filter by URL path.
-    referrer: OPTIONAL: Filter by referrer.
-    title: OPTIONAL: Filter by page title.
-    query: OPTIONAL: Filter by query string.
-    event: OPTIONAL: Filter by event name.
-    host: OPTIONAL: Filter by hostname.
-    os: OPTIONAL: Filter by operating system.
-    browser: OPTIONAL: Filter by browser.
-    device: OPTIONAL: Filter by device (e.g. 'Mobile').
-    country: OPTIONAL: Filter by country.
-    region: OPTIONAL: Filter by region/state/province.
-    city: OPTIONAL: Filter by city.
+## Parameters {.doc-parameters}
 
-Returns:
-    A models.WebsiteStats with the aggregated pageviews, visitors, visits,
+::: {.doc-definition-items}
+<code>[start_at]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [datetime]{.doc-parameter-annotation}</code>
+
+:   Start of the date range as a datetime object.
+
+<code>[end_at]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [datetime]{.doc-parameter-annotation}</code>
+
+:   End of the date range as a datetime object.
+
+<code>[website_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: The value of your website_id in Umami (overrides
+    the set_website_id() value).
+
+<code>[url]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by URL path.
+
+<code>[referrer]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by referrer.
+
+<code>[title]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by page title.
+
+<code>[query]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by query string.
+
+<code>[event]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by event name.
+
+<code>[host]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by hostname.
+
+<code>[os]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by operating system.
+
+<code>[browser]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by browser.
+
+<code>[device]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by device (e.g. 'Mobile').
+
+<code>[country]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by country.
+
+<code>[region]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by region/state/province.
+
+<code>[city]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: Filter by city.
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [models.WebsiteStats]{.doc-parameter-annotation}</code>
+
+:   A models.WebsiteStats with the aggregated pageviews, visitors, visits,
+
     bounces, and totaltime for the range, plus an optional comparison.
+:::
 
-Raises:
-    OperationNotAllowedError: If set_url_base() has not been called (and no
-        Cloud API key is set), or if no credential is present (neither a
-        login token nor a Cloud API key).
-    httpx.HTTPStatusError: If the Umami API returns a non-2xx response.
+## Raises {.doc-raises}
 
-Example:
-    ```python
-    import datetime
-    import umami
+::: {.doc-definition-items}
+<code> [OperationNotAllowedError]{.doc-parameter-annotation}</code>
 
-    umami.set_url_base('https://umami.example.com')
-    await umami.login_async(username, password)
-    stats = await umami.website_stats_async(
-        start_at=datetime.datetime.now() - datetime.timedelta(days=7),
-        end_at=datetime.datetime.now(),
-    )
-    print(stats.pageviews, stats.visitors)
-    ```
+:   If set_url_base() has not been called (and no
+    Cloud API key is set), or if no credential is present (neither a
+    login token nor a Cloud API key).
 
-active_users(website_id: str | None = None) -> int
+<code> [httpx.HTTPStatusError]{.doc-parameter-annotation}</code>
 
-Retrieves the number of currently-active visitors for a specific website.
+:   If the Umami API returns a non-2xx response.
+:::
 
-Requires authentication: call login() (self-hosted) or set_cloud_api_key()
-(Umami Cloud) first.
+## Example {.doc-example}
 
-Args:
-    website_id: OPTIONAL: The value of your website_id in Umami (overrides
-        the set_website_id() value).
+```python
+import datetime
+import umami
 
-Returns:
-    The count of visitors currently active on the website.
+umami.set_url_base('https://umami.example.com')
+await umami.login_async(username, password)
+stats = await umami.website_stats_async(
+    start_at=datetime.datetime.now() - datetime.timedelta(days=7),
+    end_at=datetime.datetime.now(),
+)
+print(stats.pageviews, stats.visitors)
+```
 
-Raises:
-    OperationNotAllowedError: If set_url_base() has not been called (and no
-        Cloud API key is set), or if no credential is present (neither a
-        login token nor a Cloud API key).
-    httpx.HTTPStatusError: If the Umami API returns a non-2xx response.
-
-Example:
-    ```python
-    import umami
-
-    umami.set_url_base('https://umami.example.com')
-    umami.login('admin', 'super-secret')
-    umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
-    count = umami.active_users()
-    ```
-
-active_users_async(website_id: str | None = None) -> int
+active_users(website_id: Optional[str] = None) -> int
 
 Retrieves the number of currently-active visitors for a specific website.
 
+::: {.doc-text}
+
 Requires authentication: call login() (self-hosted) or set_cloud_api_key()
 (Umami Cloud) first.
+:::
 
-Args:
-    website_id: OPTIONAL: The value of your website_id in Umami (overrides
-        the set_website_id() value).
+## Parameters {.doc-parameters}
 
-Returns:
-    The count of visitors currently active on the website.
+::: {.doc-definition-items}
+<code>[website_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
 
-Raises:
-    OperationNotAllowedError: If set_url_base() has not been called (and no
-        Cloud API key is set), or if no credential is present (neither a
-        login token nor a Cloud API key).
-    httpx.HTTPStatusError: If the Umami API returns a non-2xx response.
+:   OPTIONAL: The value of your website_id in Umami (overrides
+    the set_website_id() value).
+:::
 
-Example:
-    ```python
-    import umami
+## Returns {.doc-returns}
 
-    umami.set_url_base('https://umami.example.com')
-    await umami.login_async('admin', 'super-secret')
-    umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
-    count = await umami.active_users_async()
-    ```
+::: {.doc-definition-items}
+<code> [int]{.doc-parameter-annotation}</code>
+
+:   The count of visitors currently active on the website.
+:::
+
+## Raises {.doc-raises}
+
+::: {.doc-definition-items}
+<code> [OperationNotAllowedError]{.doc-parameter-annotation}</code>
+
+:   If set_url_base() has not been called (and no
+    Cloud API key is set), or if no credential is present (neither a
+    login token nor a Cloud API key).
+
+<code> [httpx.HTTPStatusError]{.doc-parameter-annotation}</code>
+
+:   If the Umami API returns a non-2xx response.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+umami.login('admin', 'super-secret')
+umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
+count = umami.active_users()
+```
+
+active_users_async(website_id: Optional[str] = None) -> int
+
+Retrieves the number of currently-active visitors for a specific website.
+
+::: {.doc-text}
+
+Requires authentication: call login() (self-hosted) or set_cloud_api_key()
+(Umami Cloud) first.
+:::
+
+## Parameters {.doc-parameters}
+
+::: {.doc-definition-items}
+<code>[website_id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[str]]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   OPTIONAL: The value of your website_id in Umami (overrides
+    the set_website_id() value).
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [int]{.doc-parameter-annotation}</code>
+
+:   The count of visitors currently active on the website.
+:::
+
+## Raises {.doc-raises}
+
+::: {.doc-definition-items}
+<code> [OperationNotAllowedError]{.doc-parameter-annotation}</code>
+
+:   If set_url_base() has not been called (and no
+    Cloud API key is set), or if no credential is present (neither a
+    login token nor a Cloud API key).
+
+<code> [httpx.HTTPStatusError]{.doc-parameter-annotation}</code>
+
+:   If the Umami API returns a non-2xx response.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+await umami.login_async('admin', 'super-secret')
+umami.set_website_id('978435e2-7ba1-4337-9860-ec31ece2db60')
+count = await umami.active_users_async()
+```
 
 
 ## Health
@@ -935,6 +1627,8 @@ heartbeat() -> bool
 
 Check whether the configured Umami server is reachable and healthy.
 
+::: {.doc-text}
+
 In self-hosted mode this issues a GET to {url_base}/api/heartbeat. In Cloud
 mode (after set_cloud_api_key()), Umami Cloud has no /api/heartbeat
 endpoint, so this performs an authenticated GET on the /me endpoint as a
@@ -944,25 +1638,36 @@ Requires set_url_base() (self-hosted) or set_cloud_api_key() (Cloud) to
 have been called first; login() is not required. This function never
 raises: any failure (missing configuration, connection error, or a non-2xx
 response) is caught and reported as False.
+:::
 
-Returns:
-    True if the server is reachable and responded successfully; False on
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [bool]{.doc-parameter-annotation}</code>
+
+:   True if the server is reachable and responded successfully; False on
+
     any error, including when no url_base or Cloud API key has been
+
     configured.
+:::
 
-Example:
-    ```python
-    import umami
+## Example {.doc-example}
 
-    umami.set_url_base('https://umami.example.com')
-    if not umami.heartbeat():
-        print('Umami is unavailable')
-    ```
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+if not umami.heartbeat():
+    print('Umami is unavailable')
+```
 
 heartbeat_async() -> bool
 
 Check whether the configured Umami server is reachable and healthy.
 
+::: {.doc-text}
+
 In self-hosted mode this issues a GET to {url_base}/api/heartbeat. In Cloud
 mode (after set_cloud_api_key()), Umami Cloud has no /api/heartbeat
 endpoint, so this performs an authenticated GET on the /me endpoint as a
@@ -972,20 +1677,29 @@ Requires set_url_base() (self-hosted) or set_cloud_api_key() (Cloud) to
 have been called first; login() is not required. This function never
 raises: any failure (missing configuration, connection error, or a non-2xx
 response) is caught and reported as False.
+:::
 
-Returns:
-    True if the server is reachable and responded successfully; False on
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [bool]{.doc-parameter-annotation}</code>
+
+:   True if the server is reachable and responded successfully; False on
+
     any error, including when no url_base or Cloud API key has been
+
     configured.
+:::
 
-Example:
-    ```python
-    import umami
+## Example {.doc-example}
 
-    umami.set_url_base('https://umami.example.com')
-    if not await umami.heartbeat_async():
-        print('Umami is unavailable')
-    ```
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+if not await umami.heartbeat_async():
+    print('Umami is unavailable')
+```
 
 
 ## Response models
@@ -993,187 +1707,490 @@ Example:
 Pydantic models returned by the query functions.
 
 
-WebsitesResponse(*, data: list[umami.models.Website], count: int, page: int, pageSize: int, orderBy: str | None = None) -> None
+WebsitesResponse()
 
 The paged envelope returned by the Umami /api/websites endpoint.
+
+::: {.doc-text}
 
 The SDK parses this internally; websites() / websites_async() unwrap it and
 return only the websites list, so you rarely interact with this model
 directly.
+:::
 
-Note:
-    The websites field is populated from the API's data key (via a pydantic
-    field alias). When constructing this model from raw API JSON, pass
-    data=..., not websites=....
+## Note {.doc-note}
 
-Attributes:
-    websites: The list of Website records on this page (aliased from API
-        'data').
-    count: The total number of websites across all pages.
-    page: The current page number.
-    pageSize: The number of records per page.
-    orderBy: The field results are ordered by, if specified.
+The websites field is populated from the API's data key (via a pydantic
+field alias). When constructing this model from raw API JSON, pass
+data=..., not websites=....
 
-Example:
-    ```python
-    import umami
+## Attributes {.doc-attributes}
 
-    page = umami.models.WebsitesResponse(data=[], count=0, page=1, pageSize=10)
-    print(page.websites)  # []
-    ```
+::: {.doc-definition-items}
+<code>[websites]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [list[Website]]{.doc-parameter-annotation}</code>
 
-Website(*, id: str, name: str | None = None, domain: str, shareId: Any = None, resetAt: Any = None, userId: str | None = None, createdAt: str, updatedAt: str, deletedAt: Any = None, teamId: str | None = None, user: umami.models.WebsiteUser | None = None, createUser: umami.models.WebsiteUser | None = None) -> None
+:   The list of Website records on this page (aliased from API
+    'data').
+
+<code>[count]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [int]{.doc-parameter-annotation}</code>
+
+:   The total number of websites across all pages.
+
+<code>[page]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [int]{.doc-parameter-annotation}</code>
+
+:   The current page number.
+
+<code>[pageSize]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [int]{.doc-parameter-annotation}</code>
+
+:   The number of records per page.
+
+<code>[orderBy]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [typing.Optional[str]]{.doc-parameter-annotation}</code>
+
+:   The field results are ordered by, if specified.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+page = umami.models.WebsitesResponse(data=[], count=0, page=1, pageSize=10)
+print(page.websites)  # []
+```
+
+count: int = pydantic.Field(description='The total number of websites across all pages.')
+
+The total number of websites across all pages.
+
+orderBy: typing.Optional[str] = pydantic.Field(default=None, description='The field results are ordered by, if specified.')
+
+The field results are ordered by, if specified.
+
+page: int = pydantic.Field(description='The current page number.')
+
+The current page number.
+
+pageSize: int = pydantic.Field(description='The number of records per page.')
+
+The number of records per page.
+
+websites: list[Website] = pydantic.Field(alias='data', description="The list of Website records on this page (aliased from API 'data').")
+
+The list of Website records on this page (aliased from API 'data').
+
+Website()
 
 A website registered in your Umami instance.
+
+::: {.doc-text}
 
 Returned as the elements of the list from websites() / websites_async().
 Many fields are optional or may be null depending on the endpoint and the
 website's configuration.
+:::
 
-Note:
-    The personal websites listing populates user and userId. The
-    team-website listing (GET /api/teams/:id/websites) instead populates
-    createUser and leaves userId null.
+## Note {.doc-note}
 
-Attributes:
-    id: The website's unique identifier (use this as the website_id
-        elsewhere).
-    name: The display name of the website, if set.
-    domain: The website's domain (e.g. 'talkpython.fm').
-    shareId: The public share identifier, or null when sharing is disabled.
-    resetAt: Timestamp of the last stats reset, or null.
-    userId: The owning user's id; null for team-website listings.
-    createdAt: ISO 8601 timestamp of when the website was created.
-    updatedAt: ISO 8601 timestamp of the last update.
-    deletedAt: Soft-delete timestamp, or null if not deleted.
-    teamId: The owning team's id, if the website belongs to a team.
-    user: The owning user, populated for personal website listings.
-    createUser: The creating user, populated for team-website listings.
+The personal websites listing populates user and userId. The
+team-website listing (GET /api/teams/:id/websites) instead populates
+createUser and leaves userId null.
 
-Example:
-    ```python
-    import umami
+## Attributes {.doc-attributes}
 
-    for site in umami.websites():
-        print(site.id, site.name, site.domain)
-    ```
+::: {.doc-definition-items}
+<code>[id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
 
-WebsiteStats(*, pageviews: int, visitors: int, visits: int, bounces: int, totaltime: int, comparison: umami.models.WebsiteStatsCmp | None = None) -> None
+:   The website's unique identifier (use this as the website_id
+    elsewhere).
+
+<code>[name]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [typing.Optional[str]]{.doc-parameter-annotation}</code>
+
+:   The display name of the website, if set.
+
+<code>[domain]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   The website's domain (e.g. 'talkpython.fm').
+
+<code>[shareId]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [typing.Any]{.doc-parameter-annotation}</code>
+
+:   The public share identifier, or null when sharing is disabled.
+
+<code>[resetAt]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [typing.Any]{.doc-parameter-annotation}</code>
+
+:   Timestamp of the last stats reset, or null.
+
+<code>[userId]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [typing.Optional[str]]{.doc-parameter-annotation}</code>
+
+:   The owning user's id; null for team-website listings.
+
+<code>[createdAt]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   ISO 8601 timestamp of when the website was created.
+
+<code>[updatedAt]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   ISO 8601 timestamp of the last update.
+
+<code>[deletedAt]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [typing.Any]{.doc-parameter-annotation}</code>
+
+:   Soft-delete timestamp, or null if not deleted.
+
+<code>[teamId]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [typing.Optional[str]]{.doc-parameter-annotation}</code>
+
+:   The owning team's id, if the website belongs to a team.
+
+<code>[user]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [typing.Optional[WebsiteUser]]{.doc-parameter-annotation}</code>
+
+:   The owning user, populated for personal website listings.
+
+<code>[createUser]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [typing.Optional[WebsiteUser]]{.doc-parameter-annotation}</code>
+
+:   The creating user, populated for team-website listings.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+for site in umami.websites():
+    print(site.id, site.name, site.domain)
+```
+
+createUser: typing.Optional[WebsiteUser] = pydantic.Field(default=None, description='The creating user, populated for team-website listings.')
+
+The creating user, populated for team-website listings.
+
+createdAt: str = pydantic.Field(description='ISO 8601 timestamp of when the website was created.')
+
+ISO 8601 timestamp of when the website was created.
+
+deletedAt: typing.Any = pydantic.Field(default=None, description='Soft-delete timestamp, or null if not deleted.')
+
+Soft-delete timestamp, or null if not deleted.
+
+domain: str = pydantic.Field(description="The website's domain (e.g. 'talkpython.fm').")
+
+The website's domain (e.g. 'talkpython.fm').
+
+id: str = pydantic.Field(description="The website's unique identifier (use this as the website_id elsewhere).")
+
+The website's unique identifier (use this as the website_id elsewhere).
+
+name: typing.Optional[str] = pydantic.Field(default=None, description='The display name of the website, if set.')
+
+The display name of the website, if set.
+
+resetAt: typing.Any = pydantic.Field(default=None, description='Timestamp of the last stats reset, or null.')
+
+Timestamp of the last stats reset, or null.
+
+shareId: typing.Any = pydantic.Field(default=None, description='The public share identifier, or null when sharing is disabled.')
+
+The public share identifier, or null when sharing is disabled.
+
+teamId: typing.Optional[str] = pydantic.Field(default=None, description="The owning team's id, if the website belongs to a team.")
+
+The owning team's id, if the website belongs to a team.
+
+updatedAt: str = pydantic.Field(description='ISO 8601 timestamp of the last update.')
+
+ISO 8601 timestamp of the last update.
+
+user: typing.Optional[WebsiteUser] = pydantic.Field(default=None, description='The owning user, populated for personal website listings.')
+
+The owning user, populated for personal website listings.
+
+userId: typing.Optional[str] = pydantic.Field(default=None, description="The owning user's id; null for team-website listings.")
+
+The owning user's id; null for team-website listings.
+
+WebsiteStats()
 
 Aggregate traffic statistics for a website over a time range.
 
+::: {.doc-text}
+
 Returned by website_stats() / website_stats_async() for the requested
 start/end window and optional filters.
+:::
 
-Attributes:
-    pageviews: Total number of page views.
-    visitors: Number of unique visitors.
-    visits: Number of sessions.
-    bounces: Number of single-page sessions.
-    totaltime: Total engagement time in seconds.
-    comparison: Prior-period totals as a WebsiteStatsCmp, or None when the
-        API does not return a comparison block.
+## Attributes {.doc-attributes}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code>[pageviews]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [int]{.doc-parameter-annotation}</code>
 
-    from datetime import datetime, timedelta
+:   Total number of page views.
 
-    end = datetime.now()
-    stats = umami.website_stats(start_at=end - timedelta(days=7), end_at=end)
-    print(stats.pageviews, stats.visitors, stats.visits, stats.bounces)
-    ```
+<code>[visitors]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [int]{.doc-parameter-annotation}</code>
 
-WebsiteStatsCmp(*, pageviews: int, visitors: int, visits: int, bounces: int, totaltime: int) -> None
+:   Number of unique visitors.
+
+<code>[visits]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [int]{.doc-parameter-annotation}</code>
+
+:   Number of sessions.
+
+<code>[bounces]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [int]{.doc-parameter-annotation}</code>
+
+:   Number of single-page sessions.
+
+<code>[totaltime]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [int]{.doc-parameter-annotation}</code>
+
+:   Total engagement time in seconds.
+
+<code>[comparison]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [typing.Optional[WebsiteStatsCmp]]{.doc-parameter-annotation}</code>
+
+:   Prior-period totals as a WebsiteStatsCmp, or None when the
+    API does not return a comparison block.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+from datetime import datetime, timedelta
+
+end = datetime.now()
+stats = umami.website_stats(start_at=end - timedelta(days=7), end_at=end)
+print(stats.pageviews, stats.visitors, stats.visits, stats.bounces)
+```
+
+bounces: int = pydantic.Field(description='Number of single-page sessions.')
+
+Number of single-page sessions.
+
+comparison: typing.Optional[WebsiteStatsCmp] = pydantic.Field(default=None, description='Prior-period totals as a WebsiteStatsCmp, or None when the API returns no comparison block.')
+
+Prior-period totals as a WebsiteStatsCmp, or None when the API returns no comparison block.
+
+pageviews: int = pydantic.Field(description='Total number of page views.')
+
+Total number of page views.
+
+totaltime: int = pydantic.Field(description='Total engagement time in seconds.')
+
+Total engagement time in seconds.
+
+visitors: int = pydantic.Field(description='Number of unique visitors.')
+
+Number of unique visitors.
+
+visits: int = pydantic.Field(description='Number of sessions.')
+
+Number of sessions.
+
+WebsiteStatsCmp()
 
 Prior-period comparison totals for a website's statistics.
+
+::: {.doc-text}
 
 Appears as the optional comparison attribute of WebsiteStats (returned by
 website_stats() / website_stats_async()), holding the same totals for the
 preceding period so they can be compared against the current period.
+:::
 
-Attributes:
-    pageviews: Number of page views in the comparison period.
-    visitors: Number of unique visitors in the comparison period.
-    visits: Number of sessions in the comparison period.
-    bounces: Number of single-page sessions in the comparison period.
-    totaltime: Total engagement time in seconds for the comparison period.
+## Attributes {.doc-attributes}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code>[pageviews]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [int]{.doc-parameter-annotation}</code>
 
-    stats = umami.website_stats(start_at=start, end_at=end)
-    if stats.comparison:
-        print(stats.visitors - stats.comparison.visitors)  # change vs prior period
-    ```
+:   Number of page views in the comparison period.
 
-LoginResponse(*, token: str, user: umami.models.User) -> None
+<code>[visitors]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [int]{.doc-parameter-annotation}</code>
+
+:   Number of unique visitors in the comparison period.
+
+<code>[visits]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [int]{.doc-parameter-annotation}</code>
+
+:   Number of sessions in the comparison period.
+
+<code>[bounces]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [int]{.doc-parameter-annotation}</code>
+
+:   Number of single-page sessions in the comparison period.
+
+<code>[totaltime]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [int]{.doc-parameter-annotation}</code>
+
+:   Total engagement time in seconds for the comparison period.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+stats = umami.website_stats(start_at=start, end_at=end)
+if stats.comparison:
+    print(stats.visitors - stats.comparison.visitors)  # change vs prior period
+```
+
+bounces: int = pydantic.Field(description='Number of single-page sessions in the comparison period.')
+
+Number of single-page sessions in the comparison period.
+
+pageviews: int = pydantic.Field(description='Number of page views in the comparison period.')
+
+Number of page views in the comparison period.
+
+totaltime: int = pydantic.Field(description='Total engagement time in seconds for the comparison period.')
+
+Total engagement time in seconds for the comparison period.
+
+visitors: int = pydantic.Field(description='Number of unique visitors in the comparison period.')
+
+Number of unique visitors in the comparison period.
+
+visits: int = pydantic.Field(description='Number of sessions in the comparison period.')
+
+Number of sessions in the comparison period.
+
+LoginResponse()
 
 The result of authenticating against a self-hosted Umami instance.
+
+::: {.doc-text}
 
 Returned by login() / login_async(). The SDK stores the token internally
 after a successful login, so you typically do not need to read it yourself.
 Not used in Umami Cloud mode (set_cloud_api_key()), where the API key is the
 credential.
+:::
 
-Attributes:
-    token: The bearer token used to authenticate subsequent data and
-        management calls.
-    user: The authenticated User account details.
+## Attributes {.doc-attributes}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code>[token]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
 
-    login = umami.login('admin', 'super-secret')
-    print(login.user.username)  # the token is kept internally
-    ```
+:   The bearer token used to authenticate subsequent data and
+    management calls.
 
-User(*, id: str, username: str, role: str, createdAt: str, isAdmin: bool) -> None
+<code>[user]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [User]{.doc-parameter-annotation}</code>
+
+:   The authenticated User account details.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+login = umami.login('admin', 'super-secret')
+print(login.user.username)  # the token is kept internally
+```
+
+token: str = pydantic.Field(description='The bearer token used to authenticate subsequent data and management calls.')
+
+The bearer token used to authenticate subsequent data and management calls.
+
+user: User = pydantic.Field(description='The authenticated User account details.')
+
+The authenticated User account details.
+
+User()
 
 An authenticated Umami user account.
+
+::: {.doc-text}
 
 Returned as the user attribute of the LoginResponse from login() /
 login_async() (self-hosted/token mode). It is not returned directly by any
 public function.
+:::
 
-Attributes:
-    id: The user's unique identifier.
-    username: The login username.
-    role: The account role (e.g. 'admin', 'user').
-    createdAt: ISO 8601 timestamp of when the account was created.
-    isAdmin: True if the account has administrator privileges.
+## Attributes {.doc-attributes}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code>[id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
 
-    login = umami.login('admin', 'super-secret')
-    print(login.user.username, login.user.isAdmin)
-    ```
+:   The user's unique identifier.
 
-WebsiteUser(*, username: str, id: str) -> None
+<code>[username]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   The login username.
+
+<code>[role]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   The account role (e.g. 'admin', 'user').
+
+<code>[createdAt]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   ISO 8601 timestamp of when the account was created.
+
+<code>[isAdmin]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [bool]{.doc-parameter-annotation}</code>
+
+:   True if the account has administrator privileges.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+login = umami.login('admin', 'super-secret')
+print(login.user.username, login.user.isAdmin)
+```
+
+createdAt: str = pydantic.Field(description='ISO 8601 timestamp of when the account was created.')
+
+ISO 8601 timestamp of when the account was created.
+
+id: str = pydantic.Field(description="The user's unique identifier.")
+
+The user's unique identifier.
+
+isAdmin: bool = pydantic.Field(description='True if the account has administrator privileges.')
+
+True if the account has administrator privileges.
+
+role: str = pydantic.Field(description="The account role (e.g. 'admin', 'user').")
+
+The account role (e.g. 'admin', 'user').
+
+username: str = pydantic.Field(description='The login username.')
+
+The login username.
+
+WebsiteUser()
 
 A minimal reference to the user who owns or created a website.
+
+::: {.doc-text}
 
 Appears as the user attribute (and, for team-website listings, the
 createUser attribute) of a Website returned by websites() /
 websites_async().
+:::
 
-Attributes:
-    username: The referenced user's login username.
-    id: The referenced user's unique identifier.
+## Attributes {.doc-attributes}
 
-Example:
-    ```python
-    import umami
+::: {.doc-definition-items}
+<code>[username]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
 
-    for site in umami.websites():
-        owner = site.user or site.createUser
-        print(site.domain, owner.username if owner else None)
-    ```
+:   The referenced user's login username.
+
+<code>[id]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   The referenced user's unique identifier.
+:::
+
+## Example {.doc-example}
+
+```python
+import umami
+
+for site in umami.websites():
+    owner = site.user or site.createUser
+    print(site.domain, owner.username if owner else None)
+```
+
+id: str = pydantic.Field(description="The referenced user's unique identifier.")
+
+The referenced user's unique identifier.
+
+username: str = pydantic.Field(description="The referenced user's login username.")
+
+The referenced user's login username.
 
 
 ## Errors
@@ -1181,9 +2198,11 @@ Example:
 Exception hierarchy. `ValidationError` is the base; `OperationNotAllowedError` is raised when required state (url_base, login) is missing.
 
 
-ValidationError
+ValidationError()
 
 Base exception raised when an input or argument fails validation.
+
+::: {.doc-text}
 
 The SDK raises this (or its subclass OperationNotAllowedError) for invalid
 or malformed inputs before any network request is made. Examples include an
@@ -1193,20 +2212,24 @@ an invalid Cloud API key or region.
 
 Because OperationNotAllowedError subclasses this type, catching
 ValidationError also catches missing-state errors.
+:::
 
-Example:
-    ```python
-    import umami
+## Example {.doc-example}
 
-    try:
-        umami.new_revenue_event(revenue=-1)
-    except umami.errors.ValidationError as e:
-        print(e)  # Revenue must be >= 0.
-    ```
+```python
+import umami
 
-OperationNotAllowedError
+try:
+    umami.new_revenue_event(revenue=-1)
+except umami.errors.ValidationError as e:
+    print(e)  # Revenue must be >= 0.
+```
+
+OperationNotAllowedError()
 
 Raised when the SDK is missing required state for an operation.
+
+::: {.doc-text}
 
 A subclass of ValidationError. It signals that prerequisite configuration
 has not been completed, for example calling an operation before
@@ -1216,18 +2239,21 @@ Cloud mode).
 
 Resolve it by calling the appropriate setup function first: set_url_base()
 and login() for self-hosted mode, or set_cloud_api_key() for Umami Cloud.
+:::
 
-Example:
-    ```python
-    import umami
+## Example {.doc-example}
 
-    umami.set_url_base('https://umami.example.com')
-    try:
-        umami.websites()  # no login() yet
-    except umami.errors.OperationNotAllowedError:
-        umami.login('admin', 'super-secret')
-        sites = umami.websites()
-    ```
+```python
+import umami
+
+umami.set_url_base('https://umami.example.com')
+try:
+    umami.websites()  # no login() yet
+except umami.errors.OperationNotAllowedError:
+    umami.login('admin', 'super-secret')
+    sites = umami.websites()
+```
+
 
 
 ----------------------------------------------------------------------

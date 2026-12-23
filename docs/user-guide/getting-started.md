@@ -2,8 +2,7 @@
 
 By the end of this page you will have sent one custom event from a Python script and found it in your Umami dashboard. That is the whole arc: install, configure, send, look. It assumes you already have a running Umami instance, self-hosted or Umami Cloud, with a website registered in it. If you are on Cloud, skim the Cloud section at the end before you configure anything, because one line is different.
 
-
-# Install
+## Install
 
 The package on PyPI is `umami-analytics`. The import name is `umami`.
 
@@ -17,8 +16,7 @@ A warning that earns its own paragraph: do not run `pip install umami`. That nam
 
 The package supports Python 3.10 and newer and depends on `httpx2` and `pydantic`.
 
-
-# Configure
+## Configure
 
 There is no client object to construct and nothing to pass around. The package is a module with a memory. You tell it three things once, when your application starts, and every later call reads them.
 
@@ -38,8 +36,7 @@ Each of those lines has a story:
 
 Notice what is missing: a login. Sending events needs no credential at all, because Umami's ingestion endpoint is public by design, the same way the browser tracker on a public page needs none. Login only matters when you read data back, and [Authentication](authentication.md) covers that.
 
-
-# Send your first event
+## Send your first event
 
 ``` python
 response = umami.new_event(
@@ -53,8 +50,7 @@ response = umami.new_event(
 
 If that call returns without raising, Umami accepted the event. Now go and look at it.
 
-
-# Read the result
+## Read the result
 
 Open the website in your Umami dashboard. The event appears in two places:
 
@@ -67,8 +63,7 @@ The return value is Umami's JSON response parsed into a dict. On current Umami v
 
 If the call raised, or returned normally and the dashboard stays stubbornly empty, go to [Troubleshooting](troubleshooting.md). The empty dashboard has a usual suspect, Umami's bot filter, and the page explains how to catch it.
 
-
-# Check the connection
+## Check the connection
 
 [heartbeat()](../reference/heartbeat.md#umami.heartbeat) answers one question: can this process reach the configured instance? It never raises. It returns `False` on any problem, including a missing [set_url_base()](../reference/set_url_base.md#umami.set_url_base), so it is safe to call from a health check.
 
@@ -77,8 +72,7 @@ if not umami.heartbeat():
     print('Umami is not reachable')
 ```
 
-
-# Umami Cloud
+## Umami Cloud
 
 On Umami Cloud there is no URL to point at and no password to type. You create an API key in the Cloud dashboard, and that key replaces [set_url_base()](../reference/set_url_base.md#umami.set_url_base):
 
@@ -94,8 +88,7 @@ umami.new_event(event_name='purchase-course', url='/courses/python-for-absolute-
 
 Events go to `https://cloud.umami.is/api/send` and query calls go to `https://api.umami.is/v1`, with the key sent as an `x-umami-api-key` header. Do not call [login()](../reference/login.md#umami.login) in Cloud mode; it raises [OperationNotAllowedError](../reference/errors.OperationNotAllowedError.md#umami.errors.OperationNotAllowedError), because the key already is the credential. [Authentication](authentication.md) explains both modes and how to switch between them.
 
-
-# Next steps
+## Next steps
 
 - [Sending events](sending-events.md) covers page views, revenue, and `distinct_id`.
 - [Testing and CI](testing.md) shows how to keep your test suite from writing fake purchases into your real analytics.

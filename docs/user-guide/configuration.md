@@ -2,8 +2,7 @@
 
 All configuration lives on one whiteboard inside the `umami` module. There is no configuration file, no environment variable, and no client object to carry around. A handful of setter functions write on the whiteboard, usually once at startup, and every other function reads from it. This page lists what is on the whiteboard, what it says before you write anything, and who reads each line.
 
-
-# Settings
+## Settings
 
 | Function | Sets | Default | Required by |
 |----|----|----|----|
@@ -17,8 +16,7 @@ All configuration lives on one whiteboard inside the `umami` module. There is no
 
 The setters are synchronous only. There is no `set_url_base_async()`, because writing on a whiteboard does not need an event loop.
 
-
-# Per-call defaults
+## Per-call defaults
 
 The send functions fill in the session fields Umami expects from a browser, so an event from a Python process looks enough like a visit for Umami to file it. Override any of them per call.
 
@@ -36,8 +34,7 @@ The send functions fill in the session fields Umami expects from a browser, so a
 | `event_name` | required | none | `'revenue'` |
 | `currency` |  |  | `'USD'` |
 
-
-# What happens on a second call
+## What happens on a second call
 
 Whiteboards get overwritten, and the rules are short:
 
@@ -49,17 +46,14 @@ Whiteboards get overwritten, and the rules are short:
 - [clear_cloud_api_key()](../reference/clear_cloud_api_key.md#umami.clear_cloud_api_key) when no key is set does nothing.
 - [enable()](../reference/enable.md#umami.enable) and [disable()](../reference/disable.md#umami.disable) are idempotent.
 
-
-# Precedence
+## Precedence
 
 An explicit `website_id` or `hostname` argument on a call always wins over the value set with [set_website_id()](../reference/set_website_id.md#umami.set_website_id) or [set_hostname()](../reference/set_hostname.md#umami.set_hostname). Passing `None` falls back to the default; passing an empty string is treated as missing and raises [ValidationError](../reference/errors.ValidationError.md#umami.errors.ValidationError).
 
-
-# Reading the current state
+## Reading the current state
 
 The public API has no getters. [is_logged_in()](../reference/is_logged_in.md#umami.is_logged_in) tells you whether a token or Cloud key is present. For anything else, keep your own record of what you configured. If you are in a debugger, the module `umami.impl` holds the values as plain attributes (`url_base`, `default_website_id`, `default_hostname`, `auth_token`, `api_key`, `cloud_region`, `tracking_enabled`), which is handy for a quick look and in tests, but it is an implementation detail rather than a supported interface.
 
-
-# Version
+## Version
 
 `umami.__version__` is read from the installed distribution metadata and is `'0.0.0'` when the package is imported from a source checkout that was not installed. `umami.user_agent` is the `User-Agent` sent on query calls and includes the version and Python version.

@@ -4,8 +4,7 @@ Picture Monday morning. The revenue report shows two hundred course purchases ov
 
 Analytics calls in application code are a problem for test suites in exactly this way, and in the opposite way too: a test environment without network access fails on the first event. The package gives you two tools. A module-level switch turns sending off, and a single HTTP boundary is easy to mock.
 
-
-# Turn sending off with disable()
+## Turn sending off with disable()
 
 [umami.disable()](../reference/disable.md#umami.disable) makes [new_event()](../reference/new_event.md#umami.new_event), [new_page_view()](../reference/new_page_view.md#umami.new_page_view), and [new_revenue_event()](../reference/new_revenue_event.md#umami.new_revenue_event) (and their async twins) validate their arguments and then return `{}` without making a request. [umami.enable()](../reference/enable.md#umami.enable) turns sending back on, and enabled is the default.
 
@@ -41,8 +40,7 @@ if os.environ.get('APP_ENV') != 'production':
 
 The variable names are yours. The package reads no environment variables itself.
 
-
-# A pytest fixture
+## A pytest fixture
 
 Because the configuration is module-global, one test can leak state into the next. A test that calls [enable()](../reference/enable.md#umami.enable) to assert on a payload leaves tracking on for every test that runs after it. An autouse fixture that resets everything keeps tests independent:
 
@@ -64,8 +62,7 @@ def _umami_offline():
 
 With this in place, application code can call [umami.new_event()](../reference/new_event.md#umami.new_event) freely and nothing leaves the test process. The Monday morning report stays honest.
 
-
-# Mock the HTTP boundary
+## Mock the HTTP boundary
 
 When a test needs to assert what would have been sent, or needs a query function to return data, patch `httpx2` where the package uses it. The package does `import httpx2 as httpx` inside `umami.impl` and calls `httpx.post()` and `httpx.get()` for the sync functions and `httpx.AsyncClient()` for the async ones. There is one boundary, and this is how the package's own test suite works.
 
@@ -114,7 +111,6 @@ Async tests need `pytest-asyncio`. Setting `asyncio_mode = "auto"` in your pytes
 
 To test a query function, return the shape Umami returns. [websites()](../reference/websites.md#umami.websites) expects `{'data': [...], 'count': n, 'page': 1, 'pageSize': 10}`, [website_stats()](../reference/website_stats.md#umami.website_stats) expects the five integer fields `pageviews`, `visitors`, `visits`, `bounces`, and `totaltime`, and [active_users()](../reference/active_users.md#umami.active_users) expects `{'visitors': n}`.
 
-
-# Continuous integration
+## Continuous integration
 
 Nothing in the package needs network access when tracking is disabled, so the fixture above is enough for CI. The remaining risk is the mirror image of the weekend story. If the variable that selects [disable()](../reference/disable.md#umami.disable) is set in the test stage and somehow also set in production, every call returns `{}` and no events arrive, which looks exactly like a broken server. A forgotten [disable()](../reference/disable.md#umami.disable) in production is silent. That is why the [Troubleshooting](troubleshooting.md#event-sent-but-nothing-appears) page lists it as the first thing to check.

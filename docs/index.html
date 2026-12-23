@@ -2,12 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<style>html:not(.theme-loaded){visibility:hidden}html:not(.theme-loaded) body{visibility:hidden;opacity:0}</style>
+<noscript><style>html:not(.theme-loaded),html:not(.theme-loaded) body{visibility:visible!important;opacity:1!important}</style></noscript>
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Umami Analytics Client for Python">
 
-<title>Umami Analytics | Umami Analytics</title>
+<title>Umami Analytics</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Umami Analytics", "description": "Umami Analytics Client for Python", "codeRepository": "https://github.com/mikeckennedy/umami-python", "license": "https://opensource.org/licenses/MIT", "url": "https://mkennedy.codes/docs/umami-python", "documentation": "https://mkennedy.codes/docs/umami-python", "programmingLanguage": {"@type": "ComputerLanguage", "name": "Python"}}</script>
+<meta property="og:type" content="website">
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -78,10 +83,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9411a706d08770b9e0c434f3159337ed.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-80fa9186231ac81bbb96b2930892fdc2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -111,41 +116,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 <script async="" src="https://uma.mkennedy.codes/script.js" data-website-id="fc9b6770-3b44-4073-944e-4a4f0e79f66a"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script>document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:(document.querySelector('meta[name="quarto:offset"]')||{content:''}).content+'termshow.css'}));</script>
-<script>document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:(document.querySelector('meta[name="quarto:offset"]')||{content:''}).content+'gd-lightbox.css'}));</script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'gd-lightbox.js';s.defer=true;document.head.appendChild(s);})();</script>
-<script>document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:(document.querySelector('meta[name="quarto:offset"]')||{content:''}).content+'gd-lightbox-compare.css'}));</script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'gd-lightbox-compare.js';s.defer=true;document.head.appendChild(s);})();</script>
-<script>document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:(document.querySelector('meta[name="quarto:offset"]')||{content:''}).content+'gd-lightbox-annotate.css'}));</script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'gd-lightbox-annotate.js';s.defer=true;document.head.appendChild(s);})();</script>
-<script src="theme-init.js"></script>
+<link rel="stylesheet" href="./gd-lightbox.css">
+<script defer="" src="./gd-lightbox.js"></script>
+<link rel="stylesheet" href="./gd-lightbox-compare.css">
+<script defer="" src="./gd-lightbox-compare.js"></script>
+<link rel="stylesheet" href="./gd-lightbox-annotate.css">
+<script defer="" src="./gd-lightbox-annotate.js"></script>
+<meta name="gd-wide-layout" data-default="normal" data-min-viewport="1600">
+<style id="gd-wide-layout-vars">:root{--gd-wide-content-scale:1.5;--gd-wide-sidebar-scale:1.2;}</style>
+<script src="./theme-init.js"></script>
+<style>:root{--gd-nav-prefix-api:"API";--gd-nav-prefix-cli:"CLI";--gd-nav-prefix-mcp:"MCP";}</style>
+<link rel="canonical" href="https://mkennedy.codes/docs/umami-python/">
+<meta property="og:url" content="https://mkennedy.codes/docs/umami-python/">
+<link rel="alternate" type="text/markdown" href="index.md">
 
 
-  <link rel="canonical" href="https://mkennedy.codes/docs/umami-python/">
-  <meta name="description" content="Umami Analytics Client for Python">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareSourceCode",
-  "name": "Umami Analytics",
-  "description": "Umami Analytics Client for Python",
-  "license": "https://opensource.org/licenses/MIT",
-  "url": "https://mkennedy.codes/docs/umami-python",
-  "documentation": "https://mkennedy.codes/docs/umami-python",
-  "programmingLanguage": {
-    "@type": "ComputerLanguage",
-    "name": "Python"
-  }
-}
-</script>
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Umami Analytics | Umami Analytics">
-  <meta property="og:description" content="Umami Analytics Client for Python">
-  <meta property="og:url" content="https://mkennedy.codes/docs/umami-python">
-  <meta property="og:site_name" content="Umami Analytics">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Umami Analytics | Umami Analytics">
-  <meta name="twitter:description" content="Umami Analytics Client for Python">
+<meta property="og:title" content="Umami Analytics">
+<meta property="og:description" content="Umami Analytics Client for Python">
+<meta property="og:site_name" content="Umami Analytics">
+<meta name="twitter:title" content="Umami Analytics">
+<meta name="twitter:description" content="Umami Analytics Client for Python">
+<meta name="twitter:card" content="summary">
 </head>
 
 <body class="nav-fixed gd-homepage quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -156,7 +147,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Umami Analytics <span class="version-badge" title="Released 2026-06-11">v1.0.0</span></span>
+    <span class="navbar-title">Umami Analytics <span class="version-badge" title="Released 2026-11-07">v1.1.0</span></span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -179,15 +170,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <span class="nav-link">
-<div id="github-widget" data-owner="mikeckennedy" data-repo="umami-python" data-stars="88" data-forks="8"></div>
-    </span>
+    <a class="nav-link" href="https://github.com/mikeckennedy/umami-python"> 
+<span class="menu-text"><span id="repository-widget" data-provider="github" data-label="GitHub" data-url="https://github.com/mikeckennedy/umami-python" data-issues-url="https://github.com/mikeckennedy/umami-python/issues" data-requests-url="https://github.com/mikeckennedy/umami-python/pulls" data-releases-url="https://github.com/mikeckennedy/umami-python/releases" data-fork-url="https://github.com/mikeckennedy/umami-python/fork" data-public-api="https://api.github.com/repos/mikeckennedy/umami-python" data-stars="87" data-forks="8"></span></span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class=""></div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -212,10 +202,10 @@ section.level2:first-of-type > h2:first-child,
 }
 </style>
 
-<div class="no-row-height column-margin column-container"><div class="">
+<div class="no-row-height column-margin column-container"><div class="gd-homepage-sidebar">
 <section id="links" class="level3">
 <h3 class="anchored" data-anchor-id="links">Links</h3>
-<p><a href="https://pypi.org/project/umami-analytics/">View on PyPI<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.05em; margin-left: 0em; margin-top: 0.1em;" viewbox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><br> <a href="https://github.com/mikeckennedy/umami-python/issues">Tracker<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.05em; margin-left: 0em; margin-top: 0.1em;" viewbox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><br> <a href="https://github.com/mikeckennedy/umami-python">Source<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.05em; margin-left: 0em; margin-top: 0.1em;" viewbox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><br></p>
+<p><a href="https://pypi.org/project/umami-analytics/">View on PyPI<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.05em; margin-left: 0em; margin-top: 0.1em;" viewbox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><br> <a href="https://github.com/mikeckennedy/umami-python/issues">Tracker<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.05em; margin-left: 0em; margin-top: 0.1em;" viewbox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><br> <a href="https://github.com/mikeckennedy/umami-python">Browse source code<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.05em; margin-left: 0em; margin-top: 0.1em;" viewbox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><br></p>
 </section>
 <section id="ai-agents" class="level3">
 <h3 class="anchored" data-anchor-id="ai-agents">AI / Agents</h3>
@@ -269,14 +259,14 @@ section.level2:first-of-type > h2:first-child,
 <li>🔀 Both <strong>sync</strong> and <strong>async</strong> programming models.</li>
 <li>⚒️ <strong>Structured data with Pydantic</strong> models for API responses.</li>
 <li>👩‍💻 <strong>Login</strong> with a username and password against a self-hosted instance of Umami.</li>
-<li>☁️ <strong>Authenticate against Umami Cloud</strong> with an API key via <a href="reference/set_cloud_api_key.html#umami.set_cloud_api_key" class="gdls-link gdls-code">set_cloud_api_key()</a> — no <a href="reference/login.html#umami.login" class="gdls-link gdls-code">login()</a> needed. See <a href="https://mkennedy.codes/docs/umami-python/user-guide/authentication.html">Authentication</a>.</li>
+<li>☁️ <strong>Authenticate against Umami Cloud</strong> with an API key via <a href="./reference/set_cloud_api_key.html#umami.set_cloud_api_key" class="gdls-link gdls-code">set_cloud_api_key()</a> — no <a href="./reference/login.html#umami.login" class="gdls-link gdls-code">login()</a> needed. See <a href="https://mkennedy.codes/docs/umami-python/user-guide/authentication.html">Authentication</a>.</li>
 <li>🥇Set a <strong>default website</strong> for a <strong>simplified API</strong> going forward.</li>
 <li>🔧 <strong>Enable/disable tracking</strong> for development and testing environments.</li>
 </ul>
 </section>
 <section id="development-and-testing-support" class="level2">
 <h2 class="anchored" data-anchor-id="development-and-testing-support">Development and Testing Support</h2>
-<p>🔧 <strong>Disable tracking in development</strong>: Use <a href="reference/disable.html#umami.disable" class="gdls-link gdls-code">umami.disable()</a> to disable all event and page view tracking without changing your code. Perfect for development and testing environments where you don’t want to pollute your analytics with test data.</p>
+<p>🔧 <strong>Disable tracking in development</strong>: Use <a href="./reference/disable.html#umami.disable" class="gdls-link gdls-code">umami.disable()</a> to disable all event and page view tracking without changing your code. Perfect for development and testing environments where you don’t want to pollute your analytics with test data.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> umami</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Configure as usual</span></span>
@@ -295,7 +285,7 @@ section.level2:first-of-type > h2:first-child,
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>umami.enable()</span></code></pre></div>
 <p>When tracking is disabled:</p>
 <ul>
-<li>✅ <strong>No HTTP requests</strong> are made to your Umami server by <a href="reference/new_event.html#umami.new_event" class="gdls-link gdls-code">new_event()</a>, <a href="reference/new_page_view.html#umami.new_page_view" class="gdls-link gdls-code">new_page_view()</a>, or <a href="reference/new_revenue_event.html#umami.new_revenue_event" class="gdls-link gdls-code">new_revenue_event()</a></li>
+<li>✅ <strong>No HTTP requests</strong> are made to your Umami server by <a href="./reference/new_event.html#umami.new_event" class="gdls-link gdls-code">new_event()</a>, <a href="./reference/new_page_view.html#umami.new_page_view" class="gdls-link gdls-code">new_page_view()</a>, or <a href="./reference/new_revenue_event.html#umami.new_revenue_event" class="gdls-link gdls-code">new_revenue_event()</a></li>
 <li>✅ <strong>API calls still validate</strong> parameters (helps catch configuration issues)</li>
 <li>✅ <strong>All other functions work normally</strong> and still contact the server (login, websites, stats, heartbeat, etc.)</li>
 <li>✅ <strong>The send functions return <code>{}</code></strong> instead of the server response</li>
@@ -409,8 +399,8 @@ section.level2:first-of-type > h2:first-child,
 </section>
 <section id="umami-cloud" class="level2">
 <h2 class="anchored" data-anchor-id="umami-cloud">Umami Cloud</h2>
-<p>Using <a href="https://cloud.umami.is">Umami Cloud</a> instead of a self-hosted instance? Authenticate with an <strong>API key</strong> rather than <a href="reference/login.html#umami.login" class="gdls-link gdls-code">login()</a>. Create one in Umami Cloud under <strong>Settings → API keys</strong>.</p>
-<p>In Cloud mode you do <strong>not</strong> call <a href="reference/set_url_base.html#umami.set_url_base" class="gdls-link gdls-code">set_url_base()</a> or <a href="reference/login.html#umami.login" class="gdls-link gdls-code">login()</a> — <a href="reference/set_cloud_api_key.html#umami.set_cloud_api_key" class="gdls-link gdls-code">set_cloud_api_key()</a> takes care of both the host routing and the authentication header for you:</p>
+<p>Using <a href="https://cloud.umami.is">Umami Cloud</a> instead of a self-hosted instance? Authenticate with an <strong>API key</strong> rather than <a href="./reference/login.html#umami.login" class="gdls-link gdls-code">login()</a>. Create one in Umami Cloud under <strong>Settings → API keys</strong>.</p>
+<p>In Cloud mode you do <strong>not</strong> call <a href="./reference/set_url_base.html#umami.set_url_base" class="gdls-link gdls-code">set_url_base()</a> or <a href="./reference/login.html#umami.login" class="gdls-link gdls-code">login()</a> — <a href="./reference/set_cloud_api_key.html#umami.set_cloud_api_key" class="gdls-link gdls-code">set_cloud_api_key()</a> takes care of both the host routing and the authentication header for you:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> umami</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime, timedelta</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -435,7 +425,7 @@ section.level2:first-of-type > h2:first-child,
 <blockquote class="blockquote">
 <p><strong>Routing is handled for you:</strong> data and management calls go to <code>https://api.umami.is/v1</code> (authenticated with the <code>x-umami-api-key</code> header), while events are sent to <code>https://cloud.umami.is/api/send</code>. Umami documents a Cloud rate limit of <strong>50 calls / 15 seconds</strong> per API key; the library does not throttle or retry.</p>
 </blockquote>
-<p>The <strong>self-hosted (<a href="reference/login.html#umami.login" class="gdls-link gdls-code">login()</a>) usage shown above is unchanged</strong> — Cloud mode is simply a labeled alternative, and existing code keeps working exactly as before. The two modes are exclusive: <a href="reference/login.html#umami.login" class="gdls-link gdls-code">login()</a> raises <a href="reference/errors.OperationNotAllowedError.html#umami.errors.OperationNotAllowedError" class="gdls-link gdls-code">OperationNotAllowedError</a> while a Cloud key is set, and <a href="reference/clear_cloud_api_key.html#umami.clear_cloud_api_key" class="gdls-link gdls-code">clear_cloud_api_key()</a> switches back. Details in <a href="https://mkennedy.codes/docs/umami-python/user-guide/authentication.html">Authentication</a>.</p>
+<p>The <strong>self-hosted (<a href="./reference/login.html#umami.login" class="gdls-link gdls-code">login()</a>) usage shown above is unchanged</strong> — Cloud mode is simply a labeled alternative, and existing code keeps working exactly as before. The two modes are exclusive: <a href="./reference/login.html#umami.login" class="gdls-link gdls-code">login()</a> raises <a href="./reference/errors.OperationNotAllowedError.html#umami.errors.OperationNotAllowedError" class="gdls-link gdls-code">OperationNotAllowedError</a> while a Cloud key is set, and <a href="./reference/clear_cloud_api_key.html#umami.clear_cloud_api_key" class="gdls-link gdls-code">clear_cloud_api_key()</a> switches back. Details in <a href="https://mkennedy.codes/docs/umami-python/user-guide/authentication.html">Authentication</a>.</p>
 </section>
 <section id="want-to-contribute" class="level2">
 <h2 class="anchored" data-anchor-id="want-to-contribute">Want to contribute?</h2>
@@ -864,28 +854,37 @@ section.level2:first-of-type > h2:first-child,
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
-<div class="nav-footer-center">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
 <p>Developed by <strong>Michael&nbsp;Kennedy</strong>.<br>Site created with <strong>Great&nbsp;Docs</strong>.</p>
 </div>
-</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
 </footer>
-<script src="github-widget.js"></script>
-<script src="sidebar-wrap.js"></script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'sidebar-float.js';document.body.appendChild(s);})();</script>
-<script src="sidebar-filter.js"></script>
-<script src="dark-mode-toggle.js"></script>
-<script src="back-to-top.js"></script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'on-this-page.js';document.body.appendChild(s);})();</script>
-<script src="keyboard-nav.js"></script>
-<script src="copy-code.js"></script>
-<script src="details.js"></script>
-<script src="mermaid-renderer.js"></script>
-<script src="tooltips.js"></script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'color-swatch.js';document.body.appendChild(s);})();</script>
-<script src="responsive-tables.js"></script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'video-embed.js';document.body.appendChild(s);})();</script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'termshow.js';document.body.appendChild(s);})();</script>
-<script src="navbar-widgets.js"></script>
+<script src="./repository-widget.js"></script>
+<script src="./copy-page.js"></script>
+<script src="./sidebar-wrap.js"></script>
+<script src="./sidebar-float.js"></script>
+<script src="./sticky-sidebars.js"></script>
+<script src="./sidebar-filter.js"></script>
+<script src="./dark-mode-toggle.js"></script>
+<script src="./back-to-top.js"></script>
+<script src="./on-this-page.js"></script>
+<script src="./wide-layout.js"></script>
+<script src="./keyboard-nav.js"></script>
+<script src="./copy-code.js"></script>
+<script src="./heading-anchors.js"></script>
+<script src="./details.js"></script>
+<script src="./mermaid-renderer.js"></script>
+<script src="./tooltips.js"></script>
+<script src="./color-swatch.js"></script>
+<script src="./responsive-tables.js"></script>
+<script src="./video-embed.js"></script>
+<script src="./navbar-widgets.js"></script>
 
 
 

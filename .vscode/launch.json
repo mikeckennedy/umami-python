@@ -1,8 +1,8 @@
 {
   // Run and Debug entries for the Great Docs documentation site.
-  // Requires the Python extension (debugpy). Each config runs the great-docs
-  // console script with the umami/ venv interpreter, cwd = umami/ (so it finds
-  // umami/great-docs.yml). Press F5 / the green play button to run.
+  // Requires the Python extension (debugpy). Build and preview run the
+  // latest Great Docs with uvx, cwd = umami/ (the sources are in
+  // umami/docs-source/). Press F5 / the green play button to run.
   "version": "0.2.0",
   "configurations": [
     {
@@ -17,14 +17,10 @@
     },
     {
       "name": "Preview Docs",
-      "type": "debugpy",
+      "type": "node-terminal",
       "request": "launch",
-      "program": "${workspaceFolder}/venv/bin/great-docs",
-      "args": ["preview"],
-      "python": "${workspaceFolder}/venv/bin/python",
-      "cwd": "${workspaceFolder}/umami",
-      "console": "integratedTerminal",
-      "justMyCode": false
+      "command": "uvx --python 3.14 --from great-docs@latest --with-editable . great-docs preview --config docs-source/great-docs.yml",
+      "cwd": "${workspaceFolder}/umami"
     },
     {
       "name": "Preview Docs (subpath)",

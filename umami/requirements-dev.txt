@@ -4,6 +4,3 @@
 pytest
 pytest-asyncio
 ruff
-# Docs site generator and the griffe extension it loads. Both need Python >= 3.11.
-great-docs>=0.17.0; python_version >= '3.11'
-griffe-pydantic; python_version >= '3.11'

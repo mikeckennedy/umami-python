@@ -4,8 +4,7 @@ Here is the part that surprises people: you can send events to Umami all day wit
 
 When you do, there are two doors and you walk through exactly one of them. A self-hosted instance takes a username and password and hands you a token. Umami Cloud takes an API key. The package routes requests and sets headers differently behind each door, so the choice matters even though the rest of your code stays identical.
 
-
-# What needs a credential
+## What needs a credential
 
 | Call | Needs | Why |
 |----|----|----|
@@ -16,8 +15,7 @@ When you do, there are two doors and you walk through exactly one of them. A sel
 
 Call a query function before you have a credential and you get [umami.errors.OperationNotAllowedError](../reference/errors.OperationNotAllowedError.md#umami.errors.OperationNotAllowedError) with the message `Call login() or set_cloud_api_key() before proceeding.` No request is made; the package checks before it dials.
 
-
-# Self-hosted: set_url_base and login
+## Self-hosted: set_url_base and login
 
 ``` python
 import umami
@@ -33,8 +31,7 @@ Both arguments must be non-empty, and whitespace does not count, or [ValidationE
 
 Calling [login()](../reference/login.md#umami.login) again replaces the stored token. There is no logout function; the token lives until the process exits or you log in again.
 
-
-## Tokens expire
+### Tokens expire
 
 Umami login tokens are temporary, and they expire on Umami's schedule, not yours. A long-running process should assume that one day a query call will start failing with a 401, probably during a demo. [verify_token()](../reference/verify_token.md#umami.verify_token) asks the server whether the stored token is still good and never raises:
 
@@ -45,8 +42,7 @@ if not umami.verify_token():
 
 `verify_token(check_server=False)` skips the network and only reports whether a credential is present, which is the same answer [is_logged_in()](../reference/is_logged_in.md#umami.is_logged_in) gives.
 
-
-# Umami Cloud: set_cloud_api_key
+## Umami Cloud: set_cloud_api_key
 
 ``` python
 import umami
@@ -66,15 +62,13 @@ Setting a key flips three switches at once:
 
 You do not call [set_url_base()](../reference/set_url_base.md#umami.set_url_base) in Cloud mode. If you do, the value is stored and politely ignored while the key is set.
 
-
-# Switching modes
+## Switching modes
 
 [clear_cloud_api_key()](../reference/clear_cloud_api_key.md#umami.clear_cloud_api_key) removes the key and the region, and everything reverts to self-hosted behaviour: events use `url_base`, and query calls need a login token. A token from a [login()](../reference/login.md#umami.login) made before you switched to Cloud is still sitting there, so you do not have to log in again.
 
 [is_logged_in()](../reference/is_logged_in.md#umami.is_logged_in) returns `True` when either a login token or a Cloud key is set. It does not contact the server; use [verify_token()](../reference/verify_token.md#umami.verify_token) for that.
 
-
-# Keep credentials out of code
+## Keep credentials out of code
 
 Read the password or key from an environment variable or a secrets store at startup, then hand it to [login()](../reference/login.md#umami.login) or [set_cloud_api_key()](../reference/set_cloud_api_key.md#umami.set_cloud_api_key). The package does not read any environment variables itself, so there is no magic name to discover and no surprise when a variable is set on the wrong machine.
 

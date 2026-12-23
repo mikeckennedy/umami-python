@@ -1,10 +1,10 @@
-## website_stats()
-
+# website_stats()
 
 Retrieves the statistics for a specific website over a date range.
 
-
 Usage
+
+[Source](https://github.com/mikeckennedy/umami-python/blob/main/umami/umami/impl/__init__.py#L1682-L1778)
 
 ``` python
 website_stats(
@@ -22,16 +22,13 @@ website_stats(
     device=None,
     country=None,
     region=None,
-    city=None
+    city=None,
 )
 ```
 
-
 Requires authentication: call login() (self-hosted) or set_cloud_api_key() (Umami Cloud) first. start_at and end_at are converted to epoch milliseconds for the API.
 
-
 ## Parameters
-
 
 `start_at: datetime`  
 Start of the date range as a datetime object.
@@ -78,25 +75,20 @@ OPTIONAL: Filter by region/state/province.
 `city: Optional[str] = None`  
 OPTIONAL: Filter by city.
 
-
 ## Returns
-
 
 `models.WebsiteStats`  
 A models.WebsiteStats with the aggregated pageviews, visitors, visits,
 
 bounces, and totaltime for the range, plus an optional comparison.
 
-
 ## Raises
-
 
 `OperationNotAllowedError`  
 If set_url_base() has not been called (and no Cloud API key is set), or if no credential is present (neither a login token nor a Cloud API key).
 
 `httpx.HTTPStatusError`  
 If the Umami API returns a non-2xx response.
-
 
 ## Example
 

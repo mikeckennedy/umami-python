@@ -48,13 +48,13 @@ umami-python/                     ← REPO ROOT (docs + lint/type config)
 └── umami/                        ← PACKAGE DIR (build + test config)
     ├── pyproject.toml            ★ package metadata, deps, version, pytest config (hatchling)
     ├── requirements.txt          mirrors runtime deps (httpx2, pydantic)
-    ├── requirements-dev.txt      mirrors the [dev] extra (pytest, ruff, great-docs>=0.17.0, ...)
+    ├── requirements-dev.txt      mirrors the [dev] extra (pytest, ruff, ...)
     ├── tox.ini                   LEGACY / stale (py27–py37) — not the source of truth
-    ├── great-docs.yml            ★ Great Docs config (docs site, reference sections, skill.file)
-    ├── user_guide/*.qmd          hand-written user guide pages (numeric prefix = sidebar order)
-    ├── skills/umami-analytics/SKILL.md  hand-written agent skill, copied verbatim into the site
+    ├── docs-source/              ← DOCS SOURCES (its _quarto/, _site/, .cache/ are ephemeral, gitignored)
+    │   ├── great-docs.yml        ★ Great Docs config (docs site, reference sections, skill.file)
+    │   ├── user_guide/*.qmd      hand-written user guide pages (numeric prefix = sidebar order)
+    │   └── skills/umami-analytics/SKILL.md  hand-written agent skill, copied verbatim into the site
     ├── scripts/build_docs.py     great-docs build -> verify agent files -> mirror into repo-root docs/
-    ├── great-docs/               ephemeral build dir (gitignored)
     ├── README.md  LICENSE
     ├── umami/                    ← IMPORTABLE PACKAGE ("import umami")
     │   ├── __init__.py           public API re-exports + __all__
@@ -159,11 +159,13 @@ cd umami && pytest            # or: pytest -v   |   pytest tests/test_revenue.py
 uvx pyrefly check             # from the repo root
 ```
 
-### Build the docs site (from the package dir; needs great-docs >= 0.17 in the venv and Quarto)
+### Build the docs site (needs uv and Quarto)
 ```bash
-python umami/scripts/build_docs.py   # builds, verifies llms*.txt / skill.md / user guide, mirrors to docs/
+GH_TOKEN=$(gh auth token) python umami/scripts/build_docs.py   # builds, verifies changelog / llms*.txt / skill.md / user guide, mirrors to docs/
 ```
-Rebuild after changing docstrings, `user_guide/`, `skills/`, or `great-docs.yml`, and commit `docs/`.
+The script runs the latest Great Docs release with `uvx --with-editable`, never one from the venv, so there is nothing to install or upgrade. Give it a GitHub token (`GH_TOKEN=$(gh auth token)`): the changelog page and version badge come from GitHub Releases, and when the anonymous API limit is used up Great Docs leaves them out and still reports success.
+
+Rebuild after changing docstrings or anything in `docs-source/`, and commit `docs/`.
 
 ### Run the example client
 ```bash

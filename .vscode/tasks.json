@@ -1,8 +1,7 @@
 {
   // Build/preview the Great Docs documentation site.
-  // The `great-docs` CLI lives in the umami/ venv and reads umami/great-docs.yml,
-  // so every task runs with cwd = umami/ and invokes that venv's binary directly
-  // (no interpreter activation needed).
+  // Both tasks run the latest Great Docs with uvx, on the sources in umami/docs-source/,
+  // so every task runs with cwd = umami/.
   "version": "2.0.0",
   "tasks": [
     {
@@ -20,8 +19,8 @@
       "label": "Preview Docs",
       "detail": "great-docs preview (live-reload server at http://localhost:3000)",
       "type": "shell",
-      "command": "./venv/bin/great-docs",
-      "args": ["preview"],
+      "command": "uvx",
+      "args": ["--python", "3.14", "--from", "great-docs@latest", "--with-editable", ".", "great-docs", "preview", "--config", "docs-source/great-docs.yml"],
       "options": { "cwd": "${workspaceFolder}/umami" },
       "isBackground": true,
       "presentation": { "reveal": "always", "panel": "dedicated" },

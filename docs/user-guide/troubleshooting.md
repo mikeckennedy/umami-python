@@ -2,8 +2,7 @@
 
 Every problem with this package lands in one of three bins. The package raised before sending anything. The package raised because Umami answered with an error. Or, the one that costs the most sleep, the call returned normally and nothing showed up in the dashboard. This page takes the bins in that order and ends with the order to check things in when you do not yet know which bin you are in.
 
-
-# Read the exception first
+## Read the exception first
 
 The exception type tells you whether a request was ever made, which cuts the search in half before you read the message.
 
@@ -16,8 +15,7 @@ The exception type tells you whether a request was ever made, which cuts the sea
 
 [OperationNotAllowedError](../reference/errors.OperationNotAllowedError.md#umami.errors.OperationNotAllowedError) subclasses [ValidationError](../reference/errors.ValidationError.md#umami.errors.ValidationError), so one `except umami.errors.ValidationError` catches both. [verify_token()](../reference/verify_token.md#umami.verify_token) and [heartbeat()](../reference/heartbeat.md#umami.heartbeat) never raise; they return `False` instead.
 
-
-# Setup errors
+## Setup errors
 
 Each of these arrives with its own instructions in the message:
 
@@ -30,8 +28,7 @@ You called [websites()](../reference/websites.md#umami.websites), [website_stats
 `login() is not used in Cloud mode; your API key from set_cloud_api_key() is the credential.`  
 A Cloud key is set, so there is nothing to log in to. Remove the [login()](../reference/login.md#umami.login) call, or call [clear_cloud_api_key()](../reference/clear_cloud_api_key.md#umami.clear_cloud_api_key) first if you meant to talk to a self-hosted instance.
 
-
-# Validation errors
+## Validation errors
 
 Each message names the argument to fix, so the message is the documentation:
 
@@ -43,8 +40,7 @@ Each message names the argument to fix, so the message is the documentation:
 - `API key must not be empty.` and `region must be 'us', 'eu', or None.` come from [set_cloud_api_key()](../reference/set_cloud_api_key.md#umami.set_cloud_api_key).
 - `Username cannot be empty` and `Password cannot be empty` come from [login()](../reference/login.md#umami.login). Whitespace-only values count as empty.
 
-
-# Login and token problems
+## Login and token problems
 
 [login()](../reference/login.md#umami.login) raises `httpx2.HTTPStatusError` with a 401 when the username or password is wrong. Try the same credentials on the Umami login page in a browser; if they fail there too, the package is not the problem.
 
@@ -54,8 +50,7 @@ A query call that worked an hour ago and now raises a 401 means the token expire
 
 On Cloud, a 401 or 403 means the API key is wrong, revoked, or used on a route the Cloud API does not allow for keys. Create a new key in the Cloud dashboard and try again.
 
-
-# HTTP errors
+## HTTP errors
 
 Inspect the status code and body before guessing. The body usually says more than the status does:
 
@@ -76,8 +71,7 @@ except httpx2.HTTPStatusError as e:
 - `ConnectError`: the host name does not resolve, the port is closed, or you used `http://` where the server only speaks `https://`.
 - `ReadTimeout`: Umami did not answer within the default five second `httpx2` timeout. The package does not expose a timeout setting; check the server's load.
 
-
-# Event sent but nothing appears
+## Event sent but nothing appears
 
 This is the frustrating one. The call returned a dict, raised nothing, and the dashboard shows no event. Work through these in order:
 
@@ -88,8 +82,7 @@ This is the frustrating one. The call returned a dict, raised nothing, and the d
 5.  **Dashboard range or timezone.** Events appear under the date range selected in the dashboard, in the dashboard's timezone. An event sent at 23:50 your time can be tomorrow's event in the dashboard. Widen the range and refresh.
 6.  **It is in the Events list, not the Pages list.** Custom events appear in the Events section at the bottom of the website page. Page views appear in Pages. Revenue appears in the Revenue report once Umami has processed the `revenue` and `currency` properties.
 
-
-# heartbeat() returns False
+## heartbeat() returns False
 
 [heartbeat()](../reference/heartbeat.md#umami.heartbeat) returns `False` for any failure, including configuration problems, so it tells you that something is wrong and nothing about what:
 
@@ -100,14 +93,12 @@ This is the frustrating one. The call returned a dict, raised nothing, and the d
 
 Call [umami.websites()](../reference/websites.md#umami.websites) or another raising function to see the real exception.
 
-
-# Queries return wrong numbers
+## Queries return wrong numbers
 
 - [active_users()](../reference/active_users.md#umami.active_users) always returns `0`, or [website_stats()](../reference/website_stats.md#umami.website_stats) ignores the `url` and `host` filters: you are on a package version older than 0.6.25. Upgrade.
 - [website_stats()](../reference/website_stats.md#umami.website_stats) numbers do not match the dashboard for the same days: the dashboard uses its own timezone and your `datetime` values are naive and interpreted in the local timezone of the process. Pass timezone-aware datetimes.
 
-
-# Fix order
+## Fix order
 
 When nothing is obviously wrong, check in this order and resist skipping ahead, because each step rules out everything behind it. Configuration first, since [ValidationError](../reference/errors.ValidationError.md#umami.errors.ValidationError) and [OperationNotAllowedError](../reference/errors.OperationNotAllowedError.md#umami.errors.OperationNotAllowedError) are raised before any request and nothing else can work until they stop. Then connectivity with [heartbeat()](../reference/heartbeat.md#umami.heartbeat). Then the credential with [verify_token()](../reference/verify_token.md#umami.verify_token). Only then look at the event itself.
 
